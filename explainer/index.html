@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="ja" data-page="explainer"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>図解｜APC プレプリント</title><meta name="description" content="Kai Aoki. Anonymity Can Be Added Later; Uniqueness Cannot — Anonymous Personhood Credentials (APC) for the AI Era — Scheme Trade-offs and Requirements for Next-Generation Government Credentials. Preprint Draft v3.2 (January 1, 2027).">
+<meta property="og:type" content="article"><meta property="og:title" content="Explainer | APC Preprint"><meta property="og:description" content="Kai Aoki. Anonymity Can Be Added Later; Uniqueness Cannot — Anonymous Personhood Credentials (APC) for the AI Era — Scheme Trade-offs and Requirements for Next-Generation Government Credentials. Preprint Draft v3.2 (January 1, 2027)."><meta property="og:url" content="https://apc-public.github.io/apc-draft/explainer/index.html">
+<link rel="canonical" href="https://apc-public.github.io/apc-draft/explainer/index.html"><link rel="alternate" hreflang="ja" href="https://apc-public.github.io/apc-draft/explainer/index.html?lang=ja"><link rel="alternate" hreflang="en" href="https://apc-public.github.io/apc-draft/explainer/index.html?lang=en"><link rel="alternate" hreflang="x-default" href="https://apc-public.github.io/apc-draft/explainer/index.html">
+<script>(() => {
+  const valid = (value) => value === "ja" || value === "en";
+  window.apcResolveLanguage = () => {
+    const explicit = new URLSearchParams(location.search).get("lang");
+    if (valid(explicit)) return explicit;
+    try {
+      const saved = localStorage.getItem("apc-language");
+      if (valid(saved)) return saved;
+    } catch { /* Browser preferences remain usable when storage is disabled. */ }
+    for (const locale of navigator.languages || [navigator.language]) {
+      const language = locale.toLowerCase().split("-")[0];
+      if (valid(language)) return language;
+    }
+    return "en";
+  };
+  document.documentElement.lang = window.apcResolveLanguage();
+})();
+</script>
+<link rel="stylesheet" href="../assets/explainer.css"><link rel="stylesheet" href="../assets/site.css"><script src="../assets/site.js" defer></script>
+</head><body class="page-explainer" data-title-ja="図解｜APC プレプリント" data-title-en="Explainer | APC Preprint">
+<a class="skip-link" href="#reader"><span data-language="ja">本文へ移動</span><span data-language="en" lang="en">Skip to main content</span></a>
+<header class="site-header"><div class="site-header__inner">
+<a class="site-title" href="../" data-site-link><span data-language="ja">APC プレプリント</span><span data-language="en" lang="en">APC Preprint</span></a>
+<nav class="site-nav" aria-label="サイト / Site"><ul class="site-nav__list"><li><a class="site-nav__item" href="../" data-site-link><span data-language="ja">概要</span><span data-language="en" lang="en">Overview</span></a></li><li><a class="site-nav__item" href="../explainer/" data-site-link aria-current="page"><span data-language="ja">図解</span><span data-language="en" lang="en">Explainer</span></a></li><li><a class="site-nav__item" href="../paper.html" data-site-link><span data-language="ja">論文</span><span data-language="en" lang="en">Paper</span></a></li><li><a class="site-nav__item" href="../appendix.html" data-site-link><span data-language="ja">付録</span><span data-language="en" lang="en">Appendix</span></a></li></ul></nav>
+<ul class="language-switch" aria-label="Language"><li><a href="?lang=ja" lang="ja" hreflang="ja" data-language-choice="ja">日本語</a></li><li><a href="?lang=en" lang="en" hreflang="en" data-language-choice="en">English</a></li></ul>
+</div></header>
+<main id="reader" class="explainer-content"><section class="edition" lang="ja" data-language="ja">
+
+<!-- 図の部品（アイコン）。ほかの図から <use> で使う。 -->
+<svg class="sr" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <marker id="ja-arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="ja-arw-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9aa3ae"/>
+    </marker>
+    <marker id="ja-arw-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b7792b"/>
+    </marker>
+    <symbol id="ja-i-person" viewBox="0 0 40 40">
+      <circle cx="20" cy="11" r="7.5"/>
+      <path d="M5 39c0-9 6.7-15 15-15s15 6 15 15z"/>
+    </symbol>
+    <symbol id="ja-i-robot" viewBox="0 0 40 40">
+      <rect x="19" y="3" width="2" height="6"/>
+      <circle cx="20" cy="3" r="2.4"/>
+      <rect x="7" y="8" width="26" height="18" rx="5"/>
+      <circle cx="14.5" cy="17" r="2.7" fill="#fff"/>
+      <circle cx="25.5" cy="17" r="2.7" fill="#fff"/>
+      <rect x="11" y="28" width="18" height="11" rx="3"/>
+    </symbol>
+    <symbol id="ja-i-building" viewBox="0 0 40 40">
+      <rect x="6" y="4" width="28" height="35" rx="2"/>
+      <rect x="11" y="9" width="7" height="5" fill="#fff"/>
+      <rect x="22" y="9" width="7" height="5" fill="#fff"/>
+      <rect x="11" y="18" width="7" height="5" fill="#fff"/>
+      <rect x="22" y="18" width="7" height="5" fill="#fff"/>
+      <rect x="17" y="29" width="6" height="10" fill="#fff"/>
+    </symbol>
+    <symbol id="ja-i-gov" viewBox="0 0 40 40">
+      <path d="M3 13 L20 3 L37 13 Z"/>
+      <rect x="4" y="14" width="32" height="3"/>
+      <rect x="7" y="18.5" width="4" height="14"/>
+      <rect x="14.5" y="18.5" width="4" height="14"/>
+      <rect x="21.5" y="18.5" width="4" height="14"/>
+      <rect x="29" y="18.5" width="4" height="14"/>
+      <rect x="3" y="34" width="34" height="4"/>
+    </symbol>
+    <symbol id="ja-i-card" viewBox="0 0 62 40">
+      <rect x="1" y="1" width="60" height="38" rx="5" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+      <rect x="7" y="8" width="22" height="24" rx="3" fill="#eaf0f7" stroke="#5d7fa8" stroke-width="1.3"/>
+      <path d="M18 12 C23.5 15.5 24 22.5 18 28 C12 22.5 12.5 15.5 18 12 Z" fill="#b7792b"/>
+      <path d="M18 15.5 V25" stroke="#fff" stroke-width="1.1"/>
+      <rect x="34" y="11" width="20" height="3.2" rx="1.6" fill="#d5dbe3"/>
+      <rect x="34" y="18" width="15" height="3.2" rx="1.6" fill="#d5dbe3"/>
+      <rect x="34" y="25" width="18" height="3.2" rx="1.6" fill="#d5dbe3"/>
+    </symbol>
+    <symbol id="ja-i-seed" viewBox="0 0 20 20">
+      <path d="M10 1.5 C16 5.5 16.5 13 10 18.5 C3.5 13 4 5.5 10 1.5 Z" fill="#b7792b"/>
+      <path d="M10 5.5 V15" stroke="#fff" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="ja-i-phone" viewBox="0 0 26 40">
+      <rect x="1" y="1" width="24" height="38" rx="5"/>
+      <rect x="4" y="6" width="18" height="26" rx="1.5" fill="#fff"/>
+      <circle cx="13" cy="35.5" r="1.7" fill="#fff"/>
+    </symbol>
+    <symbol id="ja-i-proof" viewBox="0 0 40 40">
+      <path d="M20 2 L35 8 V19 C35 29 28 35 20 38 C12 35 5 29 5 19 V8 Z"/>
+      <path d="M13 20 L18 25 L28 14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ja-i-lock" viewBox="0 0 40 40">
+      <path d="M13 18 V13 a7 7 0 0 1 14 0 V18" fill="none" stroke="#1f3a5f" stroke-width="3.6"/>
+      <rect x="8" y="18" width="24" height="19" rx="3" fill="#1f3a5f"/>
+      <circle cx="20" cy="26" r="2.6" fill="#fff"/>
+      <rect x="19" y="27" width="2" height="5" fill="#fff"/>
+    </symbol>
+    <symbol id="ja-i-account" viewBox="0 0 20 20">
+      <rect x="0.75" y="0.75" width="18.5" height="18.5" rx="4" fill="#eaf0f7" stroke="#5d7fa8" stroke-width="1.2"/>
+      <circle cx="10" cy="7.5" r="3.2" fill="#5d7fa8"/>
+      <path d="M4 17c0-3.5 2.7-5.6 6-5.6s6 2.1 6 5.6z" fill="#5d7fa8"/>
+    </symbol>
+    <symbol id="ja-i-same" viewBox="0 0 40 40">
+      <rect x="2" y="11" width="14" height="18" rx="3.5" fill="#1f3a5f"/>
+      <rect x="24" y="11" width="14" height="18" rx="3.5" fill="#1f3a5f"/>
+      <rect x="17.5" y="16" width="5" height="2.6" rx="1" fill="#b7792b"/>
+      <rect x="17.5" y="21.4" width="5" height="2.6" rx="1" fill="#b7792b"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">AI 時代のネットの守り方を考える</p>
+  <h1>サイトは名前を知らないまま、<br>どうすれば「同じ人」を見分けられるか</h1>
+  <p class="lead">不正ログインや偽アカウントの問題から出発し、政府とスマホのメーカーに用意してほしい機能を考えます。</p>
+  <p class="meta"><span>著者：青木 海（Kai Aoki）・IPA 未踏アドバンスト事業 2026 年度採択</span><span>読む時間の目安：約 6 分</span></p>
+</header>
+
+<div class="part" id="ja-part1">
+  <p class="part-no">第 1 部</p>
+  <h2 class="part-title" id="ja-section-1" data-section="1">なぜ必要か</h2>
+  <p class="part-lead">今のサイトには何が見えていないのか、サイトを守るには何が必要なのかを考えます。</p>
+</div>
+
+<!-- 1 -->
+<section class="step" id="ja-s1">
+  <h3 class="st"><span class="num">1</span><span>不正ログインも偽アカウントも、なぜ止めにくいのか</span></h3>
+  <p>攻撃者は他人のアカウントを乗っ取るため、パスワードを何度も試します。しかも IP アドレス（ネット上の住所）や経由する国を次々に変えるので、サイトに締め出されても、攻撃者は別の接続元からすぐ同じサイトへ戻ってきます。</p>
+  <p>昔は一握りの腕利きが手作業で仕掛けるしかなかった攻撃が、今は誰にでもできます。一人でも AI に操作を任せれば、一万のアカウントを同時に動かせます。偽の口コミも世論操作も、一人だけで大がかりにできてしまいます。</p>
+  <p>不正ログインと偽アカウントが止めにくい理由は同じです。サイトには、たくさんのアクセスの背後にいる「一人」が見えません。</p>
+  <figure>
+    <svg viewBox="0 0 480 232" role="img" aria-label="一人が AI を使い、たくさんの偽アカウントを動かしたり、国や IP アドレスの違う接続元からアクセスしたりする図。サイトからは、みんな別の人に見える">
+      <use href="#ja-i-person" x="8" y="80" width="56" height="56" fill="#1f3a5f"/>
+      <use href="#ja-i-robot" x="62" y="86" width="48" height="48" fill="#5d7fa8"/>
+      <text x="36" y="160" text-anchor="middle" font-size="17" fill="#1f2933">一人</text>
+      <text x="86" y="160" text-anchor="middle" font-size="17" fill="#1f2933">AI</text>
+      <line x1="116" y1="98" x2="160" y2="58" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <line x1="116" y1="122" x2="160" y2="160" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <g>
+        <use href="#ja-i-account" x="170" y="14" width="22" height="22"/><use href="#ja-i-account" x="196" y="14" width="22" height="22"/><use href="#ja-i-account" x="222" y="14" width="22" height="22"/><use href="#ja-i-account" x="248" y="14" width="22" height="22"/><use href="#ja-i-account" x="274" y="14" width="22" height="22"/>
+        <use href="#ja-i-account" x="170" y="40" width="22" height="22"/><use href="#ja-i-account" x="196" y="40" width="22" height="22"/><use href="#ja-i-account" x="222" y="40" width="22" height="22"/><use href="#ja-i-account" x="248" y="40" width="22" height="22"/><use href="#ja-i-account" x="274" y="40" width="22" height="22"/>
+      </g>
+      <text x="233" y="86" text-anchor="middle" font-size="15" fill="#1f2933">偽アカウント</text>
+      <g font-size="14" font-weight="700" fill="#1f3a5f" text-anchor="middle">
+        <rect x="174" y="112" width="118" height="24" rx="12" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="233" y="129">国 A・IP 1</text>
+        <rect x="174" y="142" width="118" height="24" rx="12" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="233" y="159">国 B・IP 2</text>
+        <rect x="174" y="172" width="118" height="24" rx="12" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="233" y="189">国 C・IP 3</text>
+      </g>
+      <text x="233" y="220" text-anchor="middle" font-size="15" fill="#1f2933">不正ログインの接続元</text>
+      <line x1="304" y1="52" x2="370" y2="98" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <line x1="304" y1="154" x2="370" y2="124" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <use href="#ja-i-building" x="378" y="74" width="76" height="76" fill="#1f3a5f"/>
+      <text x="416" y="172" text-anchor="middle" font-size="17" fill="#1f2933">サイト</text>
+      <text x="416" y="60" text-anchor="middle" font-size="16" fill="#5f6b7a">みんな別の人？</text>
+    </svg>
+    <figcaption>サイトからは、背後の一人が大勢に見えます。</figcaption>
+  </figure>
+  <details class="column">
+    <summary>情報流出も、同じ形をしています</summary>
+    <div class="a">
+      <p>情報を盗む攻撃者は、まず IP アドレスや端末の指紋（ブラウザや端末の特徴）を変えながら、いくつもの経路からサイトのどこに穴があるかを何度も探ります。穴を見つけて情報を抜き出すときも、ふつうの利用者のアクセスに見せかけて少しずつ持ち出します。だからサイトは、ばらばらのアクセスが一人の攻撃者から来ていると見抜けません。不正ログインや偽アカウントと同じ構造です。</p>
+    </div>
+  </details>
+</section>
+
+<!-- 2 -->
+<section class="step" id="ja-s2">
+  <h3 class="st"><span class="num">2</span><span>今の守り方では、なぜ足りないのか</span></h3>
+  <figure>
+    <svg viewBox="0 0 480 214" role="img" aria-label="今の三つの守り方と、その限界。画像を選ぶテストは AI が解いたという研究がある。電話番号はお金を払えばいくつも手に入る。全員に実名確認を求めると個人情報が集まり、漏れたら大きな被害になる">
+      <rect x="4" y="6" width="148" height="202" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <rect x="166" y="6" width="148" height="202" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <rect x="328" y="6" width="148" height="202" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <text x="78" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2933">画像を選ぶテスト</text>
+      <text x="240" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2933">電話番号の確認</text>
+      <text x="402" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2933">全員に実名確認</text>
+      <g stroke="#5d7fa8" stroke-width="1.2">
+        <rect x="44" y="54" width="18" height="18" rx="2" fill="#5d7fa8"/><rect x="66" y="54" width="18" height="18" rx="2" fill="#eaf0f7"/><rect x="88" y="54" width="18" height="18" rx="2" fill="#eaf0f7"/>
+        <rect x="44" y="76" width="18" height="18" rx="2" fill="#eaf0f7"/><rect x="66" y="76" width="18" height="18" rx="2" fill="#eaf0f7"/><rect x="88" y="76" width="18" height="18" rx="2" fill="#5d7fa8"/>
+        <rect x="44" y="98" width="18" height="18" rx="2" fill="#eaf0f7"/><rect x="66" y="98" width="18" height="18" rx="2" fill="#5d7fa8"/><rect x="88" y="98" width="18" height="18" rx="2" fill="#eaf0f7"/>
+      </g>
+      <circle cx="116" cy="118" r="22" fill="#f6f7f9"/>
+      <use href="#ja-i-robot" x="98" y="99" width="36" height="36" fill="#1f3a5f"/>
+      <use href="#ja-i-phone" x="196" y="60" width="30" height="46" fill="#5d7fa8"/>
+      <use href="#ja-i-phone" x="222" y="54" width="30" height="46" fill="#1f3a5f"/>
+      <use href="#ja-i-phone" x="248" y="60" width="30" height="46" fill="#5d7fa8"/>
+      <circle cx="276" cy="110" r="15" fill="#b7792b"/>
+      <text x="276" y="116" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">¥</text>
+      <use href="#ja-i-building" x="384" y="50" width="52" height="52" fill="#1f3a5f"/>
+      <use href="#ja-i-card" x="352" y="92" width="44" height="28"/>
+      <use href="#ja-i-card" x="360" y="100" width="44" height="28"/>
+      <use href="#ja-i-card" x="368" y="108" width="44" height="28"/>
+      <circle cx="446" cy="58" r="13" fill="#b7792b"/>
+      <text x="446" y="64.5" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">!</text>
+      <g font-size="15" font-weight="700" fill="#8a5a1f" text-anchor="middle">
+        <text x="78" y="170">AI が解いた</text><text x="78" y="192">研究がある</text>
+        <text x="240" y="170">お金を払えば</text><text x="240" y="192">いくつも手に入る</text>
+        <text x="402" y="170">個人情報が集まり</text><text x="402" y="192">漏れたら大きな被害</text>
+      </g>
+    </svg>
+  </figure>
+  <p>画像を選ぶテスト（CAPTCHA）は、人間と AI を見分けるために使われています。でも、AI がこのテストを解いたという研究があります。</p>
+  <p>電話番号は、お金を払えばいくつも手に入ります。</p>
+  <p>サイトが全員に実名確認を求めれば、強い歯止めになります。その代わり、名前や住所が多くのサイトに集まり、漏れたときの被害が大きくなります。</p>
+</section>
+
+<!-- 3 -->
+<section class="step" id="ja-s3">
+  <h3 class="st"><span class="num">3</span><span>サイトは、何を見分けられればよいのか</span></h3>
+  <p>サイトが本当に知りたいのは、「人間か AI か」ではなく「前と同じ人か」です。</p>
+  <p>本人にも、本人が頼んだ AI（エージェント）にも、同じ ID が付くとしたらどうでしょう。アカウントや接続元が変わっても、サイトはその ID ごとに利用回数を数え、違反があれば同じ人のアクセスをまとめて止められます。こうして本人と本人の AI をまとめた「一人分の枠」が見えれば、サイトを守りやすくなります。</p>
+  <figure>
+    <svg viewBox="0 0 480 232" role="img" aria-label="問いを「人間か AI か」から「前と同じ人か」に変える図。本人と本人の AI を一人分の枠に入れる">
+      <rect x="4" y="8" width="194" height="216" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <text x="101" y="38" text-anchor="middle" font-size="16" fill="#5f6b7a">これまでの問い</text>
+      <text x="101" y="66" text-anchor="middle" font-size="19" font-weight="700" fill="#5f6b7a">人間？ AI？</text>
+      <use href="#ja-i-person" x="30" y="88" width="54" height="54" fill="#9aa3ae"/>
+      <use href="#ja-i-robot" x="118" y="92" width="50" height="50" fill="#9aa3ae"/>
+      <text x="101" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#9aa3ae">?</text>
+      <text x="101" y="184" text-anchor="middle" font-size="16" fill="#5f6b7a">見分けにくくなる</text>
+      <line x1="206" y1="116" x2="250" y2="116" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <rect x="258" y="8" width="218" height="216" rx="12" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2"/>
+      <text x="367" y="38" text-anchor="middle" font-size="16" fill="#5f6b7a">これからの問い</text>
+      <text x="367" y="66" text-anchor="middle" font-size="19" font-weight="700" fill="#1f3a5f">前と同じ人？</text>
+      <rect x="284" y="82" width="166" height="76" rx="12" fill="#fff" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="7 5"/>
+      <use href="#ja-i-person" x="304" y="90" width="58" height="58" fill="#1f3a5f"/>
+      <use href="#ja-i-robot" x="378" y="96" width="52" height="52" fill="#5d7fa8"/>
+      <text x="367" y="184" text-anchor="middle" font-size="16" fill="#1f2933">本人＋本人が頼んだ AI</text>
+      <text x="367" y="208" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f">＝ 一人分の枠</text>
+    </svg>
+  </figure>
+  <p>ただ、どのサイトでも同じ ID では困ります。サイトどうしや第三者が ID を突き合わせれば、利用者がどのサイトで何をしているかを追跡できてしまうからです。</p>
+  <p>そこで、サイトごとに違う ID にします。サイト A とサイト B では別の ID になり、二つはつながりません。同じサイトでは毎回同じ ID です。サイトごとに変わるこの ID を「あだ名」（専門用語では「仮名」）と呼びます。利用者は、名前もマイナンバー（12 桁の番号）もサイトに渡しません。これならサイトは同じ人を見分けられ、利用者のプライバシーも守られます。</p>
+  <figure>
+    <svg viewBox="0 0 480 286" role="img" aria-label="サイト A とサイト B に、それぞれ決まった別のあだ名を毎回使う図。あだ名どうしはつながらず、名前や番号は渡さない">
+      <use href="#ja-i-person" x="212" y="12" width="56" height="56" fill="#1f3a5f"/>
+      <rect x="312" y="16" width="148" height="44" rx="8" fill="#fff" stroke="#9aa3ae" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="386" y="44" text-anchor="middle" font-size="15" fill="#5f6b7a">名前・12 桁の番号</text>
+      <line x1="322" y1="39" x2="450" y2="39" stroke="#b7792b" stroke-width="2.5"/>
+      <text x="386" y="84" text-anchor="middle" font-size="15" fill="#b7792b">サイトには渡さない</text>
+      <line x1="224" y1="78" x2="128" y2="132" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <line x1="256" y1="78" x2="352" y2="132" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <text x="36" y="130" font-size="15" fill="#5f6b7a">あだ名</text>
+      <text x="444" y="130" text-anchor="end" font-size="15" fill="#5f6b7a">あだ名</text>
+      <rect x="34" y="138" width="136" height="38" rx="7" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2"/>
+      <circle cx="49" cy="157" r="4.5" fill="#fff" stroke="#1f3a5f" stroke-width="1.5"/>
+      <text x="62" y="163" font-size="16" font-weight="700" fill="#1f3a5f">いつも 7QF2</text>
+      <rect x="310" y="138" width="136" height="38" rx="7" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2"/>
+      <circle cx="325" cy="157" r="4.5" fill="#fff" stroke="#1f3a5f" stroke-width="1.5"/>
+      <text x="338" y="163" font-size="16" font-weight="700" fill="#1f3a5f">いつも K9XD</text>
+      <use href="#ja-i-building" x="72" y="190" width="60" height="60" fill="#1f3a5f"/>
+      <use href="#ja-i-building" x="348" y="190" width="60" height="60" fill="#1f3a5f"/>
+      <text x="102" y="274" text-anchor="middle" font-size="16" fill="#1f2933">サイト A</text>
+      <text x="378" y="274" text-anchor="middle" font-size="16" fill="#1f2933">サイト B</text>
+      <line x1="148" y1="222" x2="332" y2="222" stroke="#9aa3ae" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="240" cy="222" r="13" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+      <path d="M234 216 L246 228 M246 216 L234 228" stroke="#1f3a5f" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="240" y="256" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f">あだ名はつながらない</text>
+    </svg>
+  </figure>
+</section>
+
+<!-- 4 -->
+<section class="step" id="ja-s4">
+  <h3 class="st"><span class="num">4</span><span>なぜ、ログインより手前の「通信の入口」で確かめるのか</span></h3>
+  <p>不正は、アカウントにログインする手前で起きます。攻撃者は他人のアカウント名を入れてパスワードを何度も試すからです。ログイン後にアカウント単位で対策しても、サイトは攻撃者を止められません。</p>
+  <p>では、サイトがログインより手前の「通信の入口」で、どの一人分の枠から来たかを確かめたらどうでしょう。攻撃者がどのアカウントを狙っても、IP アドレスや国を変えても、サイトは攻撃者一人の回数として数え、そのアクセスをまとめて止められます。</p>
+  <p>攻撃者のプログラムも利用者の AI も画面を使わずに接続するため、この確認は通信の中で自動で済ませる必要があります。</p>
+  <p>接続先のサイトが本物かは、すでに鍵マーク（TLS）で確かめられます。今度はその逆向きに、利用者が名前を出さずに、自分が「一人分」であることをサイトに示します（mTLS）。</p>
+  <figure>
+    <svg viewBox="0 0 480 236" role="img" aria-label="攻撃者が国や IP アドレスを変えて三つの経路からアクセスしても、通信の入口で同じ一人分の枠にまとまり、サイトがそのアクセスを一括で止められる図">
+      <use href="#ja-i-person" x="4" y="90" width="52" height="52" fill="#1f3a5f"/>
+      <use href="#ja-i-robot" x="52" y="96" width="44" height="44" fill="#5d7fa8"/>
+      <text x="50" y="166" text-anchor="middle" font-size="16" fill="#1f2933">攻撃者</text>
+      <line x1="98" y1="106" x2="134" y2="48" stroke="#1f3a5f" stroke-width="2.2"/>
+      <line x1="98" y1="118" x2="134" y2="118" stroke="#1f3a5f" stroke-width="2.2"/>
+      <line x1="98" y1="130" x2="134" y2="188" stroke="#1f3a5f" stroke-width="2.2"/>
+      <g font-size="14" font-weight="700" fill="#1f3a5f" text-anchor="middle">
+        <rect x="136" y="35" width="104" height="26" rx="13" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="188" y="53">国 A・IP 1</text>
+        <rect x="136" y="105" width="104" height="26" rx="13" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="188" y="123">国 B・IP 2</text>
+        <rect x="136" y="175" width="104" height="26" rx="13" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="188" y="193">国 C・IP 3</text>
+      </g>
+      <line x1="242" y1="48" x2="272" y2="96" stroke="#1f3a5f" stroke-width="2.2" marker-end="url(#ja-arw)"/>
+      <line x1="242" y1="118" x2="272" y2="118" stroke="#1f3a5f" stroke-width="2.2" marker-end="url(#ja-arw)"/>
+      <line x1="242" y1="188" x2="272" y2="140" stroke="#1f3a5f" stroke-width="2.2" marker-end="url(#ja-arw)"/>
+      <text x="314" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">通信の入口</text>
+      <rect x="278" y="42" width="72" height="152" rx="12" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2.2"/>
+      <rect x="286" y="82" width="56" height="72" rx="10" fill="#fff" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="5 4"/>
+      <use href="#ja-i-person" x="298" y="90" width="32" height="32" fill="#1f3a5f"/>
+      <text x="314" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f">同じ枠</text>
+      <line x1="352" y1="118" x2="364" y2="118" stroke="#1f3a5f" stroke-width="2.5"/>
+      <line x1="390" y1="118" x2="402" y2="118" stroke="#9aa3ae" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="376" cy="118" r="13" fill="#b7792b"/>
+      <rect x="368" y="115.5" width="16" height="5" rx="2" fill="#fff"/>
+      <text x="376" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#8a5a1f">止める</text>
+      <use href="#ja-i-building" x="406" y="82" width="68" height="68" fill="#1f3a5f"/>
+      <text x="440" y="172" text-anchor="middle" font-size="16" fill="#1f2933">サイト</text>
+    </svg>
+    <figcaption>攻撃者が狙うアカウントや IP アドレスを変えても、サイトは入口で同じ人のアクセスとしてまとめ、一括で止められます。</figcaption>
+  </figure>
+</section>
+
+<div class="summary">
+  <p class="sum-label">第 1 部のまとめ</p>
+  <p class="sum-title">必要なのは、サイトが名前を知らないまま、<span class="nw">通信の入口で</span><span class="nw">「一人分」を</span>数えられる仕組みです。</p>
+  <ul class="sum3">
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="24" rx="4" fill="#fff" stroke="#1f3a5f" stroke-width="2"/><circle cx="13" cy="22" r="4" fill="#5d7fa8"/><rect x="20" y="17" width="15" height="3" rx="1.5" fill="#d5dbe3"/><rect x="20" y="24" width="11" height="3" rx="1.5" fill="#d5dbe3"/><line x1="6" y1="39" x2="38" y2="5" stroke="#b7792b" stroke-width="3.5" stroke-linecap="round"/></svg>名前を知らずに</li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="5" width="36" height="6" rx="2" fill="#1f3a5f"/><rect x="6" y="10" width="7" height="30" fill="#1f3a5f"/><rect x="31" y="10" width="7" height="30" fill="#1f3a5f"/><path d="M15 27 H29 M24 22 L30 27 L24 32" fill="none" stroke="#5d7fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>通信の入口で</li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="8" width="40" height="28" rx="6" fill="#fff" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="4 3"/><use href="#ja-i-person" x="6" y="12" width="18" height="20" fill="#1f3a5f"/><use href="#ja-i-robot" x="22" y="13" width="17" height="19" fill="#5d7fa8"/></svg>一人分として数える</li>
+  </ul>
+  <p class="sum-foot">この仕組みを「匿名人間証明」と呼びます。</p>
+</div>
+
+<div class="part" id="ja-part2">
+  <p class="part-no">第 2 部</p>
+  <h2 class="part-title" id="ja-section-2" data-section="2">どうすれば作れるか</h2>
+  <p class="part-lead">匿名人間証明を実現するために何が必要かを、筆者が研究している APC を例に考えます。</p>
+</div>
+
+<!-- 5 -->
+<section class="step" id="ja-s5">
+  <h3 class="st"><span class="num">5</span><span>「一人一つ」は誰が保証するのか</span></h3>
+  <p>攻撃者が好きなだけあだ名を作り直せたら、一人で一万人のふりができます。サイトに締め出されても、別のあだ名ですぐ同じサイトへ戻れてしまいます。これを防ぐには、誰かが「一人一つ」を保証する必要があります。では、誰に任せるのがよいでしょう。</p>
+  <figure>
+    <svg viewBox="0 0 480 196" role="img" aria-label="一人一つを保証する三つの候補。体の特徴は漏れたら取り替えられない。新しい会社に任せると信用する相手が増えてしまう。政府はすでに一人に一枚カードを配っている">
+      <rect x="4" y="6" width="148" height="184" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <rect x="166" y="6" width="148" height="184" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <rect x="328" y="6" width="148" height="184" rx="12" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2.2"/>
+      <text x="78" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2933">体の特徴を登録</text>
+      <text x="240" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2933">新しい会社が確認</text>
+      <text x="402" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">政府のカード</text>
+      <ellipse cx="78" cy="88" rx="36" ry="21" fill="#fff" stroke="#5d7fa8" stroke-width="3"/>
+      <circle cx="78" cy="88" r="12" fill="#5d7fa8"/>
+      <circle cx="82" cy="84" r="3.5" fill="#fff"/>
+      <use href="#ja-i-building" x="214" y="58" width="52" height="52" fill="#5d7fa8"/>
+      <circle cx="276" cy="62" r="12" fill="#b7792b"/>
+      <text x="276" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">?</text>
+      <use href="#ja-i-gov" x="376" y="56" width="52" height="52" fill="#1f3a5f"/>
+      <circle cx="444" cy="62" r="13" fill="#1f3a5f"/>
+      <path d="M438 62 L442.5 66.5 L450 58" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-size="15" text-anchor="middle">
+        <text x="78" y="150" fill="#8a5a1f" font-weight="700">漏れたら</text><text x="78" y="172" fill="#8a5a1f" font-weight="700">取り替えられない</text>
+        <text x="240" y="150" fill="#8a5a1f" font-weight="700">信用する相手が</text><text x="240" y="172" fill="#8a5a1f" font-weight="700">増えてしまう</text>
+        <text x="402" y="150" fill="#1f3a5f" font-weight="700">すでに一人に</text><text x="402" y="172" fill="#1f3a5f" font-weight="700">一枚配っている</text>
+      </g>
+    </svg>
+  </figure>
+  <p>まず、一人に一つだけ確実に配られる鍵が必要です。政府は窓口で本人を確かめ、一人に一枚のカード（日本ならマイナンバーカード）をすでに配っています。政府のカードを使えば、利用者はほかの組織を新たに信用せずに済みます。</p>
+  <figure>
+    <svg viewBox="0 0 480 196" role="img" aria-label="政府が窓口で本人を確かめ、取り出せない種の入ったカードを一人に一枚配る図">
+      <use href="#ja-i-gov" x="20" y="34" width="82" height="82" fill="#1f3a5f"/>
+      <text x="61" y="142" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2933">政府</text>
+      <text x="61" y="168" text-anchor="middle" font-size="15" fill="#5f6b7a">窓口で本人を確認</text>
+      <line x1="112" y1="76" x2="174" y2="76" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <text x="143" y="58" text-anchor="middle" font-size="15" fill="#1f3a5f">一人に一枚</text>
+      <use href="#ja-i-card" x="186" y="37" width="118" height="76"/>
+      <line x1="220" y1="101" x2="220" y2="124" stroke="#b7792b" stroke-width="1.8"/>
+      <text x="220" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2933">取り出せない<tspan fill="#b7792b">「種」</tspan></text>
+      <text x="220" y="168" text-anchor="middle" font-size="15" fill="#5f6b7a">（暗号の鍵）</text>
+      <line x1="314" y1="76" x2="372" y2="76" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <use href="#ja-i-person" x="384" y="42" width="66" height="66" fill="#1f3a5f"/>
+      <text x="417" y="142" text-anchor="middle" font-size="17" fill="#1f2933">あなた</text>
+    </svg>
+  </figure>
+  <p>もう一つ、カードの中の「種」（暗号の鍵）は、外へ取り出せない作りでなければなりません。鍵が漏れると、誰でもその人になりすませてしまうからです。マイナンバーカードでは、この鍵を外へ取り出せません。</p>
+  <p>同じ種を使うかぎり、持ち主がアカウントやスマホを替えても、各サイトのあだ名は変わりません。サイトに締め出された攻撃者が同じサイトへ戻るには、別の種から作ったあだ名が必要です。</p>
+</section>
+
+<!-- 6 -->
+<section class="step" id="ja-s6">
+  <h3 class="st"><span class="num">6</span><span>仲介役を置かずに済むのは、なぜか</span></h3>
+  <p>「一人一つ」は、仲介役に管理してもらうこともできます。でも、ログインのたびに仲介役を通すと、誰がどのサイトを使ったかが仲介役に漏れてしまいます。</p>
+  <p>それでも「一人一つ」は、誰かが保証しなければなりません。</p>
+  <p>政府が一人に一枚だけ発行するカードを使えば、その保証は発行の時点で済んでいます。カードの鍵からは、同じサイトのあだ名を一つしか作れません。だから仲介役がいらなくなり、より安全な設計にできます。</p>
+  <div class="compare" role="group" aria-label="ログインのたびに仲介役を通す方式と、APC の手元で証明する方式の対比">
+    <div class="col mid">
+      <h4>ログインのたびに仲介役を通す例<b>仲介役に利用先が見える</b></h4>
+      <svg viewBox="0 0 300 326" role="img" aria-label="仲介役が、田中さんはサイト A と B、佐藤さんは A と C を使ったと知っていて、そこからサイトにあだ名を渡す図">
+        <use href="#ja-i-person" x="122" y="12" width="56" height="56" fill="#1f3a5f"/>
+        <line x1="150" y1="74" x2="150" y2="104" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+        <rect x="52" y="110" width="196" height="102" rx="12" fill="#fdf6ee" stroke="#b7792b" stroke-width="2.5"/>
+        <text x="150" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#8a5a1f">仲介役</text>
+        <text x="150" y="166" text-anchor="middle" font-size="15" fill="#1f2933">田中 → A と B</text>
+        <text x="150" y="192" text-anchor="middle" font-size="15" fill="#1f2933">佐藤 → A と C</text>
+        <circle cx="244" cy="112" r="15" fill="#b7792b"/>
+        <text x="244" y="119" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">!</text>
+        <line x1="112" y1="214" x2="68" y2="244" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+        <line x1="188" y1="214" x2="232" y2="244" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+        <use href="#ja-i-building" x="34" y="248" width="50" height="50" fill="#1f3a5f"/>
+        <use href="#ja-i-building" x="216" y="248" width="50" height="50" fill="#1f3a5f"/>
+        <text x="59" y="318" text-anchor="middle" font-size="15" fill="#1f2933">サイト A</text>
+        <text x="241" y="318" text-anchor="middle" font-size="15" fill="#1f2933">サイト B</text>
+      </svg>
+      <p class="under">仲介役が乗っ取られると、誰がどのサイトを使ったかが漏れます。</p>
+    </div>
+    <div class="col apc">
+      <h4>APC<b>手元で証明して、直接渡す</b></h4>
+      <svg viewBox="0 0 300 326" role="img" aria-label="政府は発行のときだけ関わり、本人が手元のカードとスマホで証明を作って、サイト A と B に直接渡す図">
+        <use href="#ja-i-gov" x="6" y="26" width="42" height="42" fill="#9aa3ae"/>
+        <text x="27" y="88" text-anchor="middle" font-size="14" fill="#5f6b7a">政府</text>
+        <line x1="54" y1="46" x2="104" y2="46" stroke="#9aa3ae" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#ja-arw-g)"/>
+        <text x="80" y="32" text-anchor="middle" font-size="14" fill="#5f6b7a">発行時だけ</text>
+        <use href="#ja-i-person" x="110" y="14" width="52" height="52" fill="#1f3a5f"/>
+        <use href="#ja-i-card" x="168" y="24" width="58" height="37"/>
+        <use href="#ja-i-phone" x="234" y="18" width="28" height="44" fill="#1f3a5f"/>
+        <text x="186" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f">手元で証明を作る</text>
+        <line x1="112" y1="100" x2="62" y2="244" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+        <line x1="188" y1="100" x2="238" y2="244" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+        <text x="150" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f">間に</text>
+        <text x="150" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f">誰もいない</text>
+        <text x="150" y="204" text-anchor="middle" font-size="14" fill="#5f6b7a">政府と通信しない</text>
+        <use href="#ja-i-building" x="34" y="248" width="50" height="50" fill="#1f3a5f"/>
+        <use href="#ja-i-building" x="216" y="248" width="50" height="50" fill="#1f3a5f"/>
+        <text x="59" y="318" text-anchor="middle" font-size="15" fill="#1f2933">サイト A</text>
+        <text x="241" y="318" text-anchor="middle" font-size="15" fill="#1f2933">サイト B</text>
+      </svg>
+      <p class="under">APC では、各サイトが、そのサイト専用のあだ名で利用者を見分けます。</p>
+    </div>
+  </div>
+
+  <div class="key">
+    <p class="phrase"><span>匿名性は後から足せる。</span><span>一意性は後から足せない。</span></p>
+    <p class="gloss"><span>匿名性＝名前を隠すこと</span><span>一意性＝一人一つであること</span></p>
+  </div>
+  <p class="after-key">中身を見せずに証明する技術を使えば、スマホで名前を後から隠せます。でも、一人一つであること（一枚のカードから、同じサイトのあだ名は一つ）は、最初から政府の資格に入っている必要があります。この性質がなければ、誰が登録したかを覚えておく仲介役を新しく置くしかありません。</p>
+</section>
+
+<!-- 7 -->
+<section class="step" id="ja-s7">
+  <h3 class="st"><span class="num">7</span><span>今のカードで、「一人一つ」を支えるのは何か</span></h3>
+  <p>スマホは、カードに決まった質問を送ります。カードは、中の種を使って計算した答えだけを返します。スマホはこの答えとサイト名を混ぜて、そのサイト専用のあだ名を作ります。</p>
+  <p>今のマイナンバーカードでは、同じ質問への正しい答えが一つに決まります（決定的署名と呼ばれる方式を使っているためです）。持ち主でも別の答えは選べません。もし正しい答えが二つあれば、持ち主は同じサイトのあだ名を二つ作れてしまいます。</p>
+  <p>スマホはサイトに、あだ名と「政府のカードから正しく作った」という証明を渡します。このときスマホは、種も答えも明かさず正しさだけを示す「ゼロ知識証明」を使います。</p>
+  <figure>
+    <svg viewBox="0 0 480 322" role="img" aria-label="手元のカードとスマホの中で、種から出た答えとサイト名を混ぜてあだ名と証明を作り、外へはあだ名と証明だけを出してサイトに渡す図">
+      <rect x="6" y="6" width="468" height="218" rx="14" fill="#f7f9fc" stroke="#9aa3ae" stroke-width="1.8" stroke-dasharray="7 5"/>
+      <text x="22" y="32" font-size="15" font-weight="700" fill="#1f3a5f">あなたの手元（カードとスマホ）</text>
+      <text x="458" y="32" text-anchor="end" font-size="15" font-weight="700" fill="#b7792b">サイトには見せない</text>
+      <use href="#ja-i-card" x="20" y="48" width="90" height="58"/>
+      <text x="65" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#b7792b">カードの種</text>
+      <text x="65" y="148" text-anchor="middle" font-size="14" fill="#5f6b7a">カードから出ない</text>
+      <line x1="116" y1="77" x2="156" y2="77" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <text x="136" y="63" text-anchor="middle" font-size="15" fill="#5f6b7a">質問</text>
+      <rect x="162" y="55" width="84" height="44" rx="8" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2"/>
+      <text x="204" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">答え</text>
+      <text x="204" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">いつも同じ</text>
+      <text x="264" y="85" text-anchor="middle" font-size="22" fill="#1f3a5f">＋</text>
+      <rect x="282" y="55" width="130" height="44" rx="8" fill="#fff" stroke="#5d7fa8" stroke-width="2"/>
+      <text x="347" y="83" text-anchor="middle" font-size="16" fill="#1f2933">サイト名 A</text>
+      <path d="M204 130 V140 H347 V99" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+      <line x1="276" y1="140" x2="276" y2="160" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <text x="286" y="156" font-size="15" fill="#5f6b7a">混ぜて作る</text>
+      <rect x="151" y="164" width="250" height="46" rx="10" fill="#fff" stroke="#1f3a5f" stroke-width="2.2"/>
+      <text x="167" y="193" font-size="17" font-weight="700" fill="#1f3a5f">あだ名 7QF2</text>
+      <text x="284" y="194" text-anchor="middle" font-size="20" fill="#1f3a5f">＋</text>
+      <use href="#ja-i-proof" x="300" y="169" width="36" height="36" fill="#1f3a5f"/>
+      <text x="342" y="193" font-size="16" font-weight="700" fill="#1f3a5f">証明</text>
+      <line x1="276" y1="210" x2="276" y2="256" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+      <use href="#ja-i-building" x="248" y="262" width="56" height="56" fill="#1f3a5f"/>
+      <text x="316" y="284" font-size="15" fill="#5f6b7a">サイトに渡すのは</text>
+      <text x="316" y="306" font-size="16" font-weight="700" fill="#1f3a5f">あだ名と証明</text>
+    </svg>
+    <figcaption>答えがいつも同じなので、同じサイトのあだ名は一つです。</figcaption>
+  </figure>
+
+  <details class="column">
+    <summary>ゼロ知識証明とは何か、あだ名はなぜ偽造できないのか</summary>
+    <div class="a">
+      <p>スマホはサイトに、計算結果の「あだ名」と、それを正しい手順で作ったとサイトが確かめられるもう一つの結果を渡します。二つ目の結果を「証明」と呼びます。ゼロ知識証明では、サイトは政府が公開した鍵で証明を確かめるだけで、政府に問い合わせずに正しさがわかります。それでいて、計算の材料（カードの答えや証明書）はサイトに何も伝わりません。</p>
+      <p>証明が示すのは二つです。一つは、政府の認証局が認めた鍵で、カードが答えを作ったこと。もう一つは、その答えとサイト名から、あだ名を正しく作ったことです。本物の答えはカードの中の取り出せない鍵でしか計算できないため、カードを持たない人はあだ名と証明を偽造できません。しかも答えは一つに決まるので、一枚のカードから同じサイトの別のあだ名を用意しても、正しい証明は作れません。</p>
+    </div>
+  </details>
+
+  <h4 class="sub">毎回、カードをかざすのですか？</h4>
+  <p>スマホに任せる方式では、利用者は登録と更新のときだけカードをかざせば済みます。そのときカードは、スマホに「代わりに証明してよい」とお墨付きを与えます。スマホは、あだ名のもとになる答えも保存します。</p>
+  <p>サイトは最初に一度だけ証明を確かめ、スマホの中にあるサイト専用の鍵を、そのあだ名に結びつけて登録します。その後スマホは、サイトにつなぐたびに、通信の入口でその鍵を持っていることを示します。</p>
+  <figure>
+    <svg viewBox="0 0 480 200" role="img" aria-label="登録と更新のときだけカードをかざしてスマホを登録し、ふだんの接続ではスマホがカードなしで各サイトに証明する図">
+      <text x="92" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f">登録・更新のとき</text>
+      <use href="#ja-i-card" x="14" y="62" width="80" height="52"/>
+      <path d="M104 76 q7 12 0 24" fill="none" stroke="#5d7fa8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M112 70 q11 18 0 36" fill="none" stroke="#5d7fa8" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#ja-i-phone" x="124" y="52" width="44" height="68" fill="#1f3a5f"/>
+      <text x="92" y="148" text-anchor="middle" font-size="15" fill="#1f2933">カードをかざして</text>
+      <text x="92" y="169" text-anchor="middle" font-size="15" fill="#1f2933">スマホにお墨付き</text>
+      <line x1="194" y1="14" x2="194" y2="186" stroke="#e3e6ea" stroke-width="2"/>
+      <text x="340" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3a5f">ふだんの接続（カードなし）</text>
+      <use href="#ja-i-phone" x="222" y="62" width="44" height="68" fill="#1f3a5f"/>
+      <line x1="274" y1="86" x2="366" y2="56" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ja-arw)"/>
+      <line x1="274" y1="96" x2="366" y2="100" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ja-arw)"/>
+      <line x1="274" y1="106" x2="366" y2="144" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ja-arw)"/>
+      <use href="#ja-i-building" x="374" y="38" width="36" height="36" fill="#1f3a5f"/>
+      <use href="#ja-i-building" x="374" y="82" width="36" height="36" fill="#1f3a5f"/>
+      <use href="#ja-i-building" x="374" y="126" width="36" height="36" fill="#1f3a5f"/>
+      <text x="420" y="62" font-size="16" fill="#1f2933">A</text>
+      <text x="420" y="106" font-size="16" fill="#1f2933">B</text>
+      <text x="420" y="150" font-size="16" fill="#1f2933">C</text>
+      <text x="338" y="190" text-anchor="middle" font-size="15" fill="#5f6b7a">スマホが通信の入口で自動で証明</text>
+    </svg>
+  </figure>
+</section>
+
+<!-- 8 -->
+<section class="step" id="ja-s8">
+  <h3 class="st"><span class="num">8</span><span>実際に動くのか</span></h3>
+  <ol class="timeline">
+    <li>
+      <span class="when">2026 年 10 月</span>
+      <span class="what">実際のマイナンバーカードで動作を確認</span>
+      <p>間に誰も入れず、あだ名と証明を作って確かめました（毎回カードをかざす方式）。</p>
+    </li>
+    <li class="sim">
+      <span class="when">2026 年 12 月</span>
+      <span class="what">スマホに任せる方式と通信の入口での証明を、シミュレーションで検証</span>
+      <p>模擬カードと、CPU やメモリをスマホ並みに抑えたコンピューターで、証明を最後まで作れました。</p>
+    </li>
+    <li>
+      <span class="when">2026 年 12 月</span>
+      <span class="what">実際の iPhone とマイナンバーカードで、一連の動作を確認</span>
+      <p>iPhone にカードを一度登録すれば、その後はカードなしで、通信の入口で証明してサイトを開けることを確かめました。</p>
+    </li>
+    <li class="next">
+      <span class="when">これから</span>
+      <span class="what">TLS の次の規格としての一般化を検討（zk-mTLS）</span>
+      <p>この方式を、鍵マーク（TLS）の次の規格にできないか検討しています。名前は <span class="nw">zk-mTLS</span> です。実際のカードを使ったデモは動いていますが、ふだんのブラウザで使うには、各ブラウザの対応が必要です。</p>
+    </li>
+  </ol>
+</section>
+
+<div class="summary sum2">
+  <p class="sum-label">第 2 部のまとめ</p>
+  <p class="sum-title">一人一つであることは、最初から政府の資格に入っている必要があります。</p>
+  <p class="sum-foot">今のマイナンバーカードでは、「いつも同じ答え」がそれを支えています。日本のほかにも、ドイツやイタリア、台湾など 11 の国と地域で、今のカードのまま APC をすぐ使えます（<a href="../country-report.en.html?lang=ja" data-site-link>各国調査</a>・<a href="../country-report-2.en.html?lang=ja" data-site-link>第 2 部</a>、英語）。</p>
+</div>
+
+<div class="part" id="ja-part3">
+  <p class="part-no">第 3 部</p>
+  <h2 class="part-title" id="ja-section-3" data-section="3">わかったこと：社会に必要なもの</h2>
+  <p class="part-lead">各国政府とスマホのメーカーへのお願いです。</p>
+</div>
+
+<!-- 9 -->
+<section class="step" id="ja-s9">
+  <h3 class="st"><span class="num">9</span><span>次のカードの設計が固まる前に、何が必要か</span></h3>
+  <p>たとえば日本で APC が動くのは、今のマイナンバーカードが「いつも同じ答え」（決定的署名）を返せるからです。次のマイナンバーカード（2029 年度中の導入が目標）では、署名の方式が変わる方針です。「いつも同じ答え」を残すかどうかは、これからの設計で決まります。</p>
+  <p class="closing">身分証のカードは一度配られると、どの国でも長く使われます。だから今、各国政府とスマホのメーカーに一つずつお願いします。</p>
+
+  <div class="ask">
+    <div class="ask-head">
+      <svg viewBox="0 0 150 60" role="img" aria-label="政府がカードやスマホの鍵を配る">
+        <use href="#ja-i-gov" x="0" y="6" width="46" height="46" fill="#1f3a5f"/>
+        <line x1="50" y1="30" x2="72" y2="30" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+        <use href="#ja-i-card" x="78" y="12" width="44" height="28"/>
+        <use href="#ja-i-phone" x="126" y="14" width="22" height="34" fill="#1f3a5f"/>
+      </svg>
+      <p class="ask-title">各国政府へ。一人一つの<span class="nw">「あだ名のもと」を、</span>最初から資格に入れてください。</p>
+    </div>
+    <p class="ask-body">一人に一つ鍵を配る発行体制は、どの国でもそのまま生かせます。正しい答えが一つに決まる性質は、今の身分証に備わっていれば次の世代にも残し、なければ次の設計に組み込んでください。日本なら、次のカードにもこの性質を残してください。カードは、あだ名用の答えをふだんの署名と分けて返せます。スマホの中のチップなら、この機能を使える相手を OS が許可したウォレットだけに絞れます。物理カードなら、ウォレット専用の鍵を確かめたうえで、そのウォレットだけが読める形で答えを返せます。</p>
+    <ul class="conds">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ja-i-person" x="2" y="4" width="30" height="30" fill="#1f3a5f"/><circle cx="31" cy="30" r="8" fill="#b7792b"/><text x="31" y="34.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text></svg>
+        <div><b>一人に一つ</b><span>発行元が、カードとスマホを合わせて一人に一つだけ登録し、入れ替えは窓口で行います。</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ja-i-lock" x="0" y="0" width="40" height="40"/></svg>
+        <div><b>取り出せない</b><span>鍵はカードやスマホの中で作り、発行元にはコピーを残しません。</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ja-i-same" x="0" y="0" width="40" height="40"/></svg>
+        <div><b>いつも同じ答え</b><span>同じサイトには、いつも同じ答えが返ります。別のやり方もあります。発行元が「このチップは、一つの資格につき一つの秘密からしか答えを作らない」と保証する方法です。この場合、答えに添える署名が毎回変わっても、あだ名は変わりません。量子計算機に強い署名とも組み合わせられます。</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ja-i-proof" x="2" y="2" width="36" height="36" fill="#1f3a5f"/></svg>
+        <div><b>政府に問い合わせずに確かめられる</b><span>サイトは、政府発行の資格かどうかを、政府が公開した鍵だけで確かめられます。</span></div>
+      </li>
+    </ul>
+    <p class="note">国ごとの勧告：<a href="../country-report.en.html?lang=ja" data-site-link>31 の国と地域</a>／<a href="../country-report-2.en.html?lang=ja" data-site-link>ほかの 164 か国</a>（英語）</p>
+  </div>
+
+  <div class="ask maker">
+    <div class="ask-head">
+      <svg viewBox="0 0 124 60" role="img" aria-label="スマホの安全な区画で、いつも同じ答えを返す">
+        <use href="#ja-i-phone" x="4" y="4" width="34" height="52" fill="#1f3a5f"/>
+        <use href="#ja-i-lock" x="11" y="13" width="20" height="20"/>
+        <line x1="46" y1="30" x2="72" y2="30" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ja-arw)"/>
+        <use href="#ja-i-same" x="78" y="10" width="40" height="40"/>
+      </svg>
+      <p class="ask-title">スマホのメーカーへ（特に Apple）。政府が認めたウォレットが、スマホの安全な区画に<span class="nw">「いつも同じ答え」を</span>頼める専用の機能を用意してください。</p>
+    </div>
+    <p class="ask-body">カードを配っていない国でも、政府が窓口でスマホの鍵を一人に一つだけ認めれば、その鍵がカードの代わりになります。</p>
+    <ul class="conds">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ja-i-phone" x="8" y="4" width="20" height="31" fill="#5d7fa8"/><circle cx="30" cy="30" r="8" fill="#1f3a5f"/><path d="M26 30 L29 33 L34.5 27" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Android</b><span>対応する機種では、安全な区画（StrongBox など）にある鍵で、「いつも同じ答え」の署名を作れます。</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ja-i-phone" x="8" y="4" width="20" height="31" fill="#5d7fa8"/><circle cx="30" cy="30" r="8" fill="#b7792b"/><path d="M26 30 H33 M30 27 L33 30 L30 33" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Apple</b><span>日本の iPhone 版マイナンバーカードは、政府の資格を収める安全な区画（Secure Element）で、すでに「いつも同じ答え」の署名を使っています。この性質を生かし、ウォレットがサイトごとの答えを頼めるようにしてください。</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="step" id="ja-s10">
+  <h3 class="st"><span class="num">10</span><span>よくある質問</span></h3>
+  <details>
+    <summary>間に仲介役を置いて、匿名にしてもらえばいいのでは？</summary>
+    <div class="a">
+      <p>ログインのたびに仲介役があだ名を渡す方式では、誰がどのサイトを使ったかが仲介役に見えます。利用者は、仲介役が知った情報を別の目的に使わないと信じるしかありません。APC では、スマホが手元であだ名を作ってサイトに直接渡すため、仲介役なしで動きます（6 を参照）。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>マイナンバー（12 桁）や名前は、サイトに渡りますか？</summary>
+    <div class="a">
+      <p>渡りません。APC が使うのはカードのログイン用の鍵です。スマホはサイトに、そのサイト専用のあだ名と、たとえば「日本のマイナンバーカードから作った」という証明を渡します。この証明が示すのは発行元（国籍とは別）だけです。氏名や 12 桁の番号、証明書は手元から外へ出ません。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>カードやスマホをなくしたり、盗まれたりしたら、どうなりますか？</summary>
+    <div class="a">
+      <p>スマホをなくしても、同じカードで新しいスマホを登録し直せば、利用者は同じあだ名を引き継げます。カードをなくしたときは、役所で作り直します。新しいカードでは、あだ名も新しくなります。カードやスマホが盗まれても、他人が使うには暗証番号や顔認証が要ります。なくしたカードやスマホの利用をすぐ止められるようにするのは、今後の課題です。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>AI を締め出す仕組みですか？</summary>
+    <div class="a">
+      <p>いいえ。APC は、AI と人間が一緒にネットを使うための仕組みです。サイトは本人の操作も、本人が頼んだ AI の操作も、同じ「一人分の枠」として扱います。APC が止めたいのは、同じ人が一万人のふりをすることです。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>政府に追跡されませんか？</summary>
+    <div class="a">
+      <p>APC は、利用者がどのサイトを使ったかを政府へ送りません。サイトも政府に問い合わせずに証明を確かめます。今のカードでは、発行元の機関が鍵を作って書き込み、その鍵の管理を運用ルールに任せています。もし発行元に鍵のコピーが残っていれば、発行元はサイトのあだ名と照合できてしまいます。そのため筆者は、次のカードでは鍵を外部から書き込まず、カードの中で作るよう提言しています。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>「一人一つ」を完全に保証できますか？</summary>
+    <div class="a">
+      <p>いいえ。同じカードを何人で使っても、サイトでは一人分の枠として数えられます。攻撃者が他人のカードを集めたり再発行を受けたりすれば、そのカードの数だけ一人分の枠を使えます。それでも攻撃者は、アカウントをコピーするような手軽さで一万人分の枠は作れません。APC は、現実の制約の中で攻撃の規模を抑える道具です。カードの盗難や売買には、当面は暗証番号や窓口の制度で歯止めをかけます。根本から断つ方法は、<a href="../paper.html?lang=ja" data-site-link>論文</a>（§7）で論じています。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>BAN（利用停止）されたら、どうなりますか？</summary>
+    <div class="a">
+      <p>同じ種からは、そのサイトで同じあだ名しか作れません。だから利用者が別のアカウントを作り直しても、サイトは同じ一人分の枠として扱います。別の人としてそのサイトへ戻るには、別の種から作ったあだ名が必要です。種を増やすには、窓口で再発行を受けたり、他人からカードを手に入れたりするなど、現実世界での手間がかかります。利用を止めるかどうかは各サイトが規約で決めます。あるサイトに利用を止められても、利用者はほかのサイトをこれまでどおり使えます。一方で、一度止められると戻りにくいぶん、誤った BAN から利用者を救う手立ても必要です。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>パスポートや、YubiKey のような専用の鍵ではだめですか？</summary>
+    <div class="a">
+      <p>パスポートは、空港のように本人が目の前にいる場で、冊子と情報が本物かを確かめる道具です。係員が写真と本人の顔を見比べます。一方、APC に必要なのは、ネット越しでもサイトが「前と同じ鍵だ」と確かめられる仕組みです。目的が違うため、パスポートのチップには「いつも同じ答え」を返す機能がありません。APC には、決まった答えを返せる鍵が必要です。その鍵はカードでなくてもかまいません。YubiKey のような専用の鍵やスマホの鍵でも、政府が窓口で一人に一つだけ認めれば代わりになります。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>APC の考え方は、新しいものですか？</summary>
+    <div class="a">
+      <p>カードの署名から用途ごとに別のあだ名を作る考え方は、選挙の研究などで示されてきました。APC はこの考え方を生かし、サイトが名前を知らないまま通信の入口で一人分の枠を数えられるようにしました。筆者は実際のマイナンバーカードであだ名の証明を確かめ、さらに iPhone と組み合わせて、通信の入口で確認するところまで動かしました。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>カードの署名を使うほかにも、あだ名を一つに決める方法はありますか？</summary>
+    <div class="a">
+      <p>あります。新しく身分証を設計するなら、本人だけが知る「あだ名のもと」に封をしたまま、政府が一人一つだけ認める方法もあります。一人一つであることを、最初から資格に入れている点は同じです。APC は今あるカードの配り方をそのまま使えます。一方、「あだ名のもと」を引き継ぐ方法では、利用者がカードを作り直しても同じあだ名と BAN が続きます。</p>
+    </div>
+  </details>
+</section>
+
+<footer class="end">
+  <p class="more">もっと詳しく（専門家向け）：<span class="nw"><a href="../paper.html?lang=ja" data-site-link>論文草稿（プレプリント）</a>　／　<a href="../appendix.html?lang=ja" data-site-link>付録</a></span></p>
+  <p>論文と付録では、この解説の「種」を「根鍵」、カードが返す「答え」を「固定署名」、答えが一つに決まる性質を「一意出力」と呼んでいます。</p>
+  <p>APC は Anonymous Personhood Credentials（匿名人間証明）の略です。</p>
+  <p><span class="nw">著者：青木 海（Kai Aoki）。</span><span class="nw">IPA 未踏アドバンスト事業</span><span class="nw"> 2026 年度採択。</span><span class="nw">第 2.4 版（2026 年 12 月）。</span></p>
+</footer>
+
+
+</div>
+</section><section class="edition" lang="en" data-language="en">
+
+<!-- Reusable diagram icons referenced via <use> in the figures below. -->
+<svg class="sr" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <marker id="en-arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="en-arw-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9aa3ae"/>
+    </marker>
+    <marker id="en-arw-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b7792b"/>
+    </marker>
+    <symbol id="en-i-person" viewBox="0 0 40 40">
+      <circle cx="20" cy="11" r="7.5"/>
+      <path d="M5 39c0-9 6.7-15 15-15s15 6 15 15z"/>
+    </symbol>
+    <symbol id="en-i-robot" viewBox="0 0 40 40">
+      <rect x="19" y="3" width="2" height="6"/>
+      <circle cx="20" cy="3" r="2.4"/>
+      <rect x="7" y="8" width="26" height="18" rx="5"/>
+      <circle cx="14.5" cy="17" r="2.7" fill="#fff"/>
+      <circle cx="25.5" cy="17" r="2.7" fill="#fff"/>
+      <rect x="11" y="28" width="18" height="11" rx="3"/>
+    </symbol>
+    <symbol id="en-i-building" viewBox="0 0 40 40">
+      <rect x="6" y="4" width="28" height="35" rx="2"/>
+      <rect x="11" y="9" width="7" height="5" fill="#fff"/>
+      <rect x="22" y="9" width="7" height="5" fill="#fff"/>
+      <rect x="11" y="18" width="7" height="5" fill="#fff"/>
+      <rect x="22" y="18" width="7" height="5" fill="#fff"/>
+      <rect x="17" y="29" width="6" height="10" fill="#fff"/>
+    </symbol>
+    <symbol id="en-i-gov" viewBox="0 0 40 40">
+      <path d="M3 13 L20 3 L37 13 Z"/>
+      <rect x="4" y="14" width="32" height="3"/>
+      <rect x="7" y="18.5" width="4" height="14"/>
+      <rect x="14.5" y="18.5" width="4" height="14"/>
+      <rect x="21.5" y="18.5" width="4" height="14"/>
+      <rect x="29" y="18.5" width="4" height="14"/>
+      <rect x="3" y="34" width="34" height="4"/>
+    </symbol>
+    <symbol id="en-i-card" viewBox="0 0 62 40">
+      <rect x="1" y="1" width="60" height="38" rx="5" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+      <rect x="7" y="8" width="22" height="24" rx="3" fill="#eaf0f7" stroke="#5d7fa8" stroke-width="1.3"/>
+      <path d="M18 12 C23.5 15.5 24 22.5 18 28 C12 22.5 12.5 15.5 18 12 Z" fill="#b7792b"/>
+      <path d="M18 15.5 V25" stroke="#fff" stroke-width="1.1"/>
+      <rect x="34" y="11" width="20" height="3.2" rx="1.6" fill="#d5dbe3"/>
+      <rect x="34" y="18" width="15" height="3.2" rx="1.6" fill="#d5dbe3"/>
+      <rect x="34" y="25" width="18" height="3.2" rx="1.6" fill="#d5dbe3"/>
+    </symbol>
+    <symbol id="en-i-seed" viewBox="0 0 20 20">
+      <path d="M10 1.5 C16 5.5 16.5 13 10 18.5 C3.5 13 4 5.5 10 1.5 Z" fill="#b7792b"/>
+      <path d="M10 5.5 V15" stroke="#fff" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="en-i-phone" viewBox="0 0 26 40">
+      <rect x="1" y="1" width="24" height="38" rx="5"/>
+      <rect x="4" y="6" width="18" height="26" rx="1.5" fill="#fff"/>
+      <circle cx="13" cy="35.5" r="1.7" fill="#fff"/>
+    </symbol>
+    <symbol id="en-i-proof" viewBox="0 0 40 40">
+      <path d="M20 2 L35 8 V19 C35 29 28 35 20 38 C12 35 5 29 5 19 V8 Z"/>
+      <path d="M13 20 L18 25 L28 14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="en-i-lock" viewBox="0 0 40 40">
+      <path d="M13 18 V13 a7 7 0 0 1 14 0 V18" fill="none" stroke="#1f3a5f" stroke-width="3.6"/>
+      <rect x="8" y="18" width="24" height="19" rx="3" fill="#1f3a5f"/>
+      <circle cx="20" cy="26" r="2.6" fill="#fff"/>
+      <rect x="19" y="27" width="2" height="5" fill="#fff"/>
+    </symbol>
+    <symbol id="en-i-account" viewBox="0 0 20 20">
+      <rect x="0.75" y="0.75" width="18.5" height="18.5" rx="4" fill="#eaf0f7" stroke="#5d7fa8" stroke-width="1.2"/>
+      <circle cx="10" cy="7.5" r="3.2" fill="#5d7fa8"/>
+      <path d="M4 17c0-3.5 2.7-5.6 6-5.6s6 2.1 6 5.6z" fill="#5d7fa8"/>
+    </symbol>
+    <symbol id="en-i-same" viewBox="0 0 40 40">
+      <rect x="2" y="11" width="14" height="18" rx="3.5" fill="#1f3a5f"/>
+      <rect x="24" y="11" width="14" height="18" rx="3.5" fill="#1f3a5f"/>
+      <rect x="17.5" y="16" width="5" height="2.6" rx="1" fill="#b7792b"/>
+      <rect x="17.5" y="21.4" width="5" height="2.6" rx="1" fill="#b7792b"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">Rethinking how to protect the web in the age of AI</p>
+  <h1>How can a site recognize "the same person"<br>without knowing your name?</h1>
+  <p class="lead">Starting from unauthorized logins and fake accounts, we trace what governments and phone makers need to provide.</p>
+  <p class="meta"><span>Author: Kai Aoki · Selected for the Mitou Advanced Program (FY 2026) of IPA, the Information-technology Promotion Agency, Japan</span><span>Reading time: about 6 minutes</span></p>
+</header>
+
+<div class="part" id="en-part1">
+  <p class="part-no">PART 1</p>
+  <h2 class="part-title" id="en-section-1" data-section="1">Why it is needed</h2>
+  <p class="part-lead">Let's look at what websites cannot see today, and what is needed to protect them.</p>
+</div>
+
+<!-- 1 -->
+<section class="step" id="en-s1">
+  <h3 class="st"><span class="num">1</span><span>Why unauthorized logins and fake accounts are so hard to stop</span></h3>
+  <p>To take over someone else's account, attackers try passwords over and over. Because they keep switching IP addresses (their address on the internet) and countries, blocking them does not hold—they come right back from a different connection.</p>
+  <p>What once took a handful of skilled specialists working by hand is now open to anyone. One person can hand the controls to AI and run ten thousand accounts at once. A single person can now run fake reviews and public-opinion manipulation on a large scale.</p>
+  <p>Both problems are hard to stop for the same reason: a site cannot see the single person behind all that traffic.</p>
+  <figure>
+    <svg viewBox="0 0 480 232" role="img" aria-label="Diagram showing one person using AI to access a site through many fake accounts and multiple connections from different countries and IP addresses. To the site, they all look like different people.">
+      <use href="#en-i-person" x="8" y="80" width="56" height="56" fill="#1f3a5f"/>
+      <use href="#en-i-robot" x="62" y="86" width="48" height="48" fill="#5d7fa8"/>
+      <text x="36" y="160" text-anchor="middle" font-size="14.5" fill="#1f2933">1 person</text>
+      <text x="86" y="160" text-anchor="middle" font-size="15" fill="#1f2933">AI</text>
+      <line x1="116" y1="98" x2="158" y2="58" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <line x1="116" y1="122" x2="158" y2="160" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <g>
+        <use href="#en-i-account" x="170" y="14" width="22" height="22"/><use href="#en-i-account" x="196" y="14" width="22" height="22"/><use href="#en-i-account" x="222" y="14" width="22" height="22"/><use href="#en-i-account" x="248" y="14" width="22" height="22"/><use href="#en-i-account" x="274" y="14" width="22" height="22"/>
+        <use href="#en-i-account" x="170" y="40" width="22" height="22"/><use href="#en-i-account" x="196" y="40" width="22" height="22"/><use href="#en-i-account" x="222" y="40" width="22" height="22"/><use href="#en-i-account" x="248" y="40" width="22" height="22"/><use href="#en-i-account" x="274" y="40" width="22" height="22"/>
+      </g>
+      <text x="233" y="86" text-anchor="middle" font-size="14.5" fill="#1f2933">Fake accounts</text>
+      <g font-size="12.5" font-weight="700" fill="#1f3a5f" text-anchor="middle">
+        <rect x="166" y="112" width="134" height="24" rx="12" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="233" y="128.5">Country A · IP 1</text>
+        <rect x="166" y="142" width="134" height="24" rx="12" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="233" y="158.5">Country B · IP 2</text>
+        <rect x="166" y="172" width="134" height="24" rx="12" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="233" y="188.5">Country C · IP 3</text>
+      </g>
+      <text x="233" y="220" text-anchor="middle" font-size="14" fill="#1f2933">Sources of login attacks</text>
+      <line x1="306" y1="52" x2="370" y2="98" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <line x1="306" y1="154" x2="370" y2="124" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <use href="#en-i-building" x="378" y="74" width="76" height="76" fill="#1f3a5f"/>
+      <text x="416" y="172" text-anchor="middle" font-size="16" fill="#1f2933">Site</text>
+      <text x="416" y="45" text-anchor="middle" font-size="14" fill="#5f6b7a">All different</text>
+      <text x="416" y="63" text-anchor="middle" font-size="14" fill="#5f6b7a">people?</text>
+    </svg>
+    <figcaption>To the site, one person behind the scenes looks like a crowd.</figcaption>
+  </figure>
+  <details class="column">
+    <summary>Data breaches follow the same pattern</summary>
+    <div class="a">
+      <p>Attackers looking to steal data first probe a site over and over for weak spots, rotating IP addresses and device fingerprints (distinctive traits of a browser or device) across many routes. Once they find an opening and start pulling data out, they disguise their traffic as ordinary visits and siphon it off bit by bit. As a result, the site cannot tell that all those scattered requests come from a single attacker. It is the same underlying problem as unauthorized logins and fake accounts.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 2 -->
+<section class="step" id="en-s2">
+  <h3 class="st"><span class="num">2</span><span>Why today's defenses fall short</span></h3>
+  <figure>
+    <svg viewBox="0 0 480 214" role="img" aria-label="Three current defenses and their limits. Research shows AI can solve image-selection puzzles. Phone numbers can be bought in bulk. Requiring real-name checks for all gathers personal data, and a leak means major harm.">
+      <rect x="4" y="6" width="148" height="202" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <rect x="166" y="6" width="148" height="202" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <rect x="328" y="6" width="148" height="202" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <text x="78" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">Image puzzles</text>
+      <text x="240" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">Phone-number</text>
+      <text x="240" y="41" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">checks</text>
+      <text x="402" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">Real-name checks</text>
+      <text x="402" y="41" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">for all</text>
+      <g stroke="#5d7fa8" stroke-width="1.2">
+        <rect x="44" y="54" width="18" height="18" rx="2" fill="#5d7fa8"/><rect x="66" y="54" width="18" height="18" rx="2" fill="#eaf0f7"/><rect x="88" y="54" width="18" height="18" rx="2" fill="#eaf0f7"/>
+        <rect x="44" y="76" width="18" height="18" rx="2" fill="#eaf0f7"/><rect x="66" y="76" width="18" height="18" rx="2" fill="#eaf0f7"/><rect x="88" y="76" width="18" height="18" rx="2" fill="#5d7fa8"/>
+        <rect x="44" y="98" width="18" height="18" rx="2" fill="#eaf0f7"/><rect x="66" y="98" width="18" height="18" rx="2" fill="#5d7fa8"/><rect x="88" y="98" width="18" height="18" rx="2" fill="#eaf0f7"/>
+      </g>
+      <circle cx="116" cy="118" r="22" fill="#f6f7f9"/>
+      <use href="#en-i-robot" x="98" y="99" width="36" height="36" fill="#1f3a5f"/>
+      <use href="#en-i-phone" x="196" y="60" width="30" height="46" fill="#5d7fa8"/>
+      <use href="#en-i-phone" x="222" y="54" width="30" height="46" fill="#1f3a5f"/>
+      <use href="#en-i-phone" x="248" y="60" width="30" height="46" fill="#5d7fa8"/>
+      <circle cx="276" cy="110" r="15" fill="#b7792b"/>
+      <text x="276" y="116" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">$</text>
+      <use href="#en-i-building" x="384" y="50" width="52" height="52" fill="#1f3a5f"/>
+      <use href="#en-i-card" x="352" y="92" width="44" height="28"/>
+      <use href="#en-i-card" x="360" y="100" width="44" height="28"/>
+      <use href="#en-i-card" x="368" y="108" width="44" height="28"/>
+      <circle cx="446" cy="58" r="13" fill="#b7792b"/>
+      <text x="446" y="64.5" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">!</text>
+      <g font-size="12.5" font-weight="700" fill="#8a5a1f" text-anchor="middle">
+        <text x="78" y="170">Research shows</text><text x="78" y="189">AI can solve them</text>
+        <text x="240" y="170">Pay, and get</text><text x="240" y="189">many numbers</text>
+        <text x="402" y="170">Personal data piles up;</text><text x="402" y="189">a leak means major harm</text>
+      </g>
+    </svg>
+  </figure>
+  <p>Image-selection puzzles (CAPTCHAs) are meant to tell humans and AI apart. Yet research has already shown AI solving them.</p>
+  <p>Phone numbers can be bought in bulk by anyone willing to pay.</p>
+  <p>Requiring everyone to verify their real name would be a strong deterrent. In return, names and addresses pile up at many sites, and if that data leaks, the damage is large.</p>
+</section>
+
+<!-- 3 -->
+<section class="step" id="en-s3">
+  <h3 class="st"><span class="num">3</span><span>What a site actually needs to know</span></h3>
+  <p>What a site really needs to know is not "Are you human?" but "Are you the same person as before?"</p>
+  <p>What if both you and any AI (agent) acting on your behalf shared the same ID? Even if accounts or IP addresses changed, the site could count requests under that ID—and if abuse occurred, block all traffic from that person at once. A site that can see you and your AI as "one person's slot" is far easier to protect.</p>
+  <figure>
+    <svg viewBox="0 0 480 232" role="img" aria-label="Diagram shifting the question from 'Human or AI?' to 'Same person as before?' grouping a person and their AI into one person's slot.">
+      <rect x="4" y="8" width="194" height="216" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <text x="101" y="38" text-anchor="middle" font-size="14.5" fill="#5f6b7a">The old question</text>
+      <text x="101" y="66" text-anchor="middle" font-size="18.5" font-weight="700" fill="#5f6b7a">Human? AI?</text>
+      <use href="#en-i-person" x="30" y="88" width="54" height="54" fill="#9aa3ae"/>
+      <use href="#en-i-robot" x="118" y="92" width="50" height="50" fill="#9aa3ae"/>
+      <text x="101" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#9aa3ae">?</text>
+      <text x="101" y="186" text-anchor="middle" font-size="14.5" fill="#5f6b7a">Harder to tell apart</text>
+      <line x1="206" y1="116" x2="250" y2="116" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <rect x="258" y="8" width="218" height="216" rx="12" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2"/>
+      <text x="367" y="38" text-anchor="middle" font-size="14.5" fill="#5f6b7a">The new question</text>
+      <text x="367" y="66" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1f3a5f">Same person as before?</text>
+      <rect x="284" y="82" width="166" height="76" rx="12" fill="#fff" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="7 5"/>
+      <use href="#en-i-person" x="304" y="90" width="58" height="58" fill="#1f3a5f"/>
+      <use href="#en-i-robot" x="378" y="96" width="52" height="52" fill="#5d7fa8"/>
+      <text x="367" y="184" text-anchor="middle" font-size="14.5" fill="#1f2933">You + AI acting for you</text>
+      <text x="367" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">= One person's slot</text>
+    </svg>
+  </figure>
+  <p>Using the same ID across every site would be a problem, though. Sites or third parties could match up that ID and track what you do from site to site.</p>
+  <p>So instead, the ID changes for each site. Site A and Site B see different IDs, and the two cannot be linked—yet on the same site, the ID is the same every time. We call this per-site ID a "nickname" (called a "pseudonym" in technical terms). You never give a site your name or national ID number (such as Japan's 12-digit My Number). That way, a site can recognize the same person while your privacy stays protected.</p>
+  <figure>
+    <svg viewBox="0 0 480 286" role="img" aria-label="Diagram showing a user presenting a different, consistent nickname to Site A and Site B. The nicknames cannot be linked to each other, and no name or ID number is shared.">
+      <use href="#en-i-person" x="212" y="12" width="56" height="56" fill="#1f3a5f"/>
+      <rect x="312" y="16" width="148" height="44" rx="8" fill="#fff" stroke="#9aa3ae" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="386" y="43" text-anchor="middle" font-size="14" fill="#5f6b7a">Name · ID number</text>
+      <line x1="322" y1="39" x2="450" y2="39" stroke="#b7792b" stroke-width="2.5"/>
+      <text x="386" y="84" text-anchor="middle" font-size="13.5" fill="#b7792b">Never shared with sites</text>
+      <line x1="224" y1="78" x2="128" y2="132" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <line x1="256" y1="78" x2="352" y2="132" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <text x="36" y="130" font-size="14" fill="#5f6b7a">Nickname</text>
+      <text x="444" y="130" text-anchor="end" font-size="14" fill="#5f6b7a">Nickname</text>
+      <rect x="34" y="138" width="136" height="38" rx="7" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2"/>
+      <circle cx="49" cy="157" r="4.5" fill="#fff" stroke="#1f3a5f" stroke-width="1.5"/>
+      <text x="61" y="162" font-size="14.5" font-weight="700" fill="#1f3a5f">Always 7QF2</text>
+      <rect x="310" y="138" width="136" height="38" rx="7" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2"/>
+      <circle cx="325" cy="157" r="4.5" fill="#fff" stroke="#1f3a5f" stroke-width="1.5"/>
+      <text x="337" y="162" font-size="14.5" font-weight="700" fill="#1f3a5f">Always K9XD</text>
+      <use href="#en-i-building" x="72" y="190" width="60" height="60" fill="#1f3a5f"/>
+      <use href="#en-i-building" x="348" y="190" width="60" height="60" fill="#1f3a5f"/>
+      <text x="102" y="274" text-anchor="middle" font-size="15.5" fill="#1f2933">Site A</text>
+      <text x="378" y="274" text-anchor="middle" font-size="15.5" fill="#1f2933">Site B</text>
+      <line x1="148" y1="222" x2="332" y2="222" stroke="#9aa3ae" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="240" cy="222" r="13" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+      <path d="M234 216 L246 228 M246 216 L234 228" stroke="#1f3a5f" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="240" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">Nicknames can't be linked</text>
+    </svg>
+  </figure>
+</section>
+
+<!-- 4 -->
+<section class="step" id="en-s4">
+  <h3 class="st"><span class="num">4</span><span>Why check at the "connection entry point," before login?</span></h3>
+  <p>Abuse happens before anyone logs in to an account. An attacker types someone else's account name and tries passwords over and over. Defenses that work per account after login cannot stop them.</p>
+  <p>What if a site checked which "one person's slot" a request came from at the "connection entry point," before login even began? No matter which account an attacker targeted—and even if they switched IP addresses or countries—the site could count every attempt under that single attacker and block all of their traffic at once.</p>
+  <p>Because both an attacker's script and a user's AI connect without using a screen, this check has to happen automatically inside the connection.</p>
+  <p>Your browser already checks that a site is genuine—that is what the padlock icon (TLS) does. Now we add the reverse direction: the user proves "one person's slot" without giving away their name (mTLS).</p>
+  <figure>
+    <svg viewBox="0 0 480 236" role="img" aria-label="Diagram showing an attacker connecting through three routes with different countries and IP addresses, all converging into the same slot at the connection entry point so the site can block that slot.">
+      <use href="#en-i-person" x="4" y="90" width="52" height="52" fill="#1f3a5f"/>
+      <use href="#en-i-robot" x="52" y="96" width="44" height="44" fill="#5d7fa8"/>
+      <text x="50" y="166" text-anchor="middle" font-size="15" fill="#1f2933">Attacker</text>
+      <line x1="98" y1="106" x2="124" y2="48" stroke="#1f3a5f" stroke-width="2.2"/>
+      <line x1="98" y1="118" x2="124" y2="118" stroke="#1f3a5f" stroke-width="2.2"/>
+      <line x1="98" y1="130" x2="124" y2="188" stroke="#1f3a5f" stroke-width="2.2"/>
+      <g font-size="12" font-weight="700" fill="#1f3a5f" text-anchor="middle">
+        <rect x="126" y="35" width="118" height="26" rx="13" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="185" y="52.5">Country A · IP 1</text>
+        <rect x="126" y="105" width="118" height="26" rx="13" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="185" y="122.5">Country B · IP 2</text>
+        <rect x="126" y="175" width="118" height="26" rx="13" fill="#fff" stroke="#5d7fa8" stroke-width="1.6"/><text x="185" y="192.5">Country C · IP 3</text>
+      </g>
+      <line x1="246" y1="48" x2="272" y2="96" stroke="#1f3a5f" stroke-width="2.2" marker-end="url(#en-arw)"/>
+      <line x1="246" y1="118" x2="272" y2="118" stroke="#1f3a5f" stroke-width="2.2" marker-end="url(#en-arw)"/>
+      <line x1="246" y1="188" x2="272" y2="140" stroke="#1f3a5f" stroke-width="2.2" marker-end="url(#en-arw)"/>
+      <text x="314" y="18" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f">Connection</text>
+      <text x="314" y="33" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f">entry point</text>
+      <rect x="278" y="42" width="72" height="152" rx="12" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2.2"/>
+      <rect x="285" y="80" width="58" height="78" rx="10" fill="#fff" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="5 4"/>
+      <use href="#en-i-person" x="298" y="88" width="32" height="32" fill="#1f3a5f"/>
+      <text x="314" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">Same</text>
+      <text x="314" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">slot</text>
+      <line x1="352" y1="118" x2="364" y2="118" stroke="#1f3a5f" stroke-width="2.5"/>
+      <line x1="390" y1="118" x2="402" y2="118" stroke="#9aa3ae" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="376" cy="118" r="13" fill="#b7792b"/>
+      <rect x="368" y="115.5" width="16" height="5" rx="2" fill="#fff"/>
+      <text x="376" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5a1f">Block</text>
+      <use href="#en-i-building" x="406" y="82" width="68" height="68" fill="#1f3a5f"/>
+      <text x="440" y="172" text-anchor="middle" font-size="15.5" fill="#1f2933">Site</text>
+    </svg>
+    <figcaption>Even if an attacker switches target accounts or IP addresses, the site groups them into the same slot at the entry point and blocks them.</figcaption>
+  </figure>
+</section>
+
+<div class="summary">
+  <p class="sum-label">PART 1 SUMMARY</p>
+  <p class="sum-title">What we need is a way for a site to count activity per person (<span class="nw">"one person's slot"</span>) <span class="nw">at the connection entry point</span>—without knowing anyone's name.</p>
+  <ul class="sum3">
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="24" rx="4" fill="#fff" stroke="#1f3a5f" stroke-width="2"/><circle cx="13" cy="22" r="4" fill="#5d7fa8"/><rect x="20" y="17" width="15" height="3" rx="1.5" fill="#d5dbe3"/><rect x="20" y="24" width="11" height="3" rx="1.5" fill="#d5dbe3"/><line x1="6" y1="39" x2="38" y2="5" stroke="#b7792b" stroke-width="3.5" stroke-linecap="round"/></svg>Without your name</li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="5" width="36" height="6" rx="2" fill="#1f3a5f"/><rect x="6" y="10" width="7" height="30" fill="#1f3a5f"/><rect x="31" y="10" width="7" height="30" fill="#1f3a5f"/><path d="M15 27 H29 M24 22 L30 27 L24 32" fill="none" stroke="#5d7fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>At the connection entry point</li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="8" width="40" height="28" rx="6" fill="#fff" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="4 3"/><use href="#en-i-person" x="6" y="12" width="18" height="20" fill="#1f3a5f"/><use href="#en-i-robot" x="22" y="13" width="17" height="19" fill="#5d7fa8"/></svg>Counted as one person's slot</li>
+  </ul>
+  <p class="sum-foot">We call such a mechanism an anonymous personhood credential.</p>
+</div>
+
+<div class="part" id="en-part2">
+  <p class="part-no">PART 2</p>
+  <h2 class="part-title" id="en-section-2" data-section="2">How it can be built</h2>
+  <p class="part-lead">We look at what such a mechanism needs, taking APC—the system the author is researching—as an example.</p>
+</div>
+
+<!-- 5 -->
+<section class="step" id="en-s5">
+  <h3 class="st"><span class="num">5</span><span>Who guarantees "one per person"?</span></h3>
+  <p>If one person could mint as many new nicknames as they liked, they could pretend to be ten thousand people—and come right back after being blocked. To stop that, someone has to guarantee "one per person." Who should play that role?</p>
+  <figure>
+    <svg viewBox="0 0 480 196" role="img" aria-label="Three candidates for guaranteeing one per person. Biometrics cannot be replaced if leaked. Relying on a new company adds another party you must trust. Many governments already issue one ID card per person.">
+      <rect x="4" y="6" width="148" height="184" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <rect x="166" y="6" width="148" height="184" rx="12" fill="#f6f7f9" stroke="#e3e6ea" stroke-width="1.5"/>
+      <rect x="328" y="6" width="148" height="184" rx="12" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2.2"/>
+      <text x="78" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">Biometrics</text>
+      <text x="240" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">A new company</text>
+      <text x="402" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">Government card</text>
+      <ellipse cx="78" cy="88" rx="36" ry="21" fill="#fff" stroke="#5d7fa8" stroke-width="3"/>
+      <circle cx="78" cy="88" r="12" fill="#5d7fa8"/>
+      <circle cx="82" cy="84" r="3.5" fill="#fff"/>
+      <use href="#en-i-building" x="214" y="58" width="52" height="52" fill="#5d7fa8"/>
+      <circle cx="276" cy="62" r="12" fill="#b7792b"/>
+      <text x="276" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">?</text>
+      <use href="#en-i-gov" x="376" y="56" width="52" height="52" fill="#1f3a5f"/>
+      <circle cx="444" cy="62" r="13" fill="#1f3a5f"/>
+      <path d="M438 62 L442.5 66.5 L450 58" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-size="13.5" text-anchor="middle">
+        <text x="78" y="150" fill="#8a5a1f" font-weight="700">Can't be replaced</text><text x="78" y="170" fill="#8a5a1f" font-weight="700">if ever leaked</text>
+        <text x="240" y="150" fill="#8a5a1f" font-weight="700">Adds another party</text><text x="240" y="170" fill="#8a5a1f" font-weight="700">you must trust</text>
+        <text x="402" y="150" fill="#1f3a5f" font-weight="700">Already issues one</text><text x="402" y="170" fill="#1f3a5f" font-weight="700">card per person</text>
+      </g>
+    </svg>
+  </figure>
+  <p>First, we need a key that is reliably issued only once per person. Many governments already verify people at an in-person counter and issue one card per person—in Japan, the My Number Card (Japan's national ID card). Cards with the same kind of built-in key are already issued in Italy, Spain, Finland, Taiwan, and Germany, and many other countries are building phone-based national wallets (see the <a href="../country-report.en.html?lang=en" data-site-link>country report</a>). Using a government card means users do not have to place trust in yet another organization.</p>
+  <figure>
+    <svg viewBox="0 0 480 196" role="img" aria-label="Diagram showing a government verifying identity at an in-person counter and issuing one card per person, containing an unextractable seed (cryptographic key).">
+      <use href="#en-i-gov" x="20" y="34" width="82" height="82" fill="#1f3a5f"/>
+      <text x="61" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2933">Government</text>
+      <text x="64" y="166" text-anchor="middle" font-size="12.5" fill="#5f6b7a">Checks ID in person</text>
+      <line x1="112" y1="76" x2="174" y2="76" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <text x="143" y="58" text-anchor="middle" font-size="12.5" fill="#1f3a5f">One per person</text>
+      <use href="#en-i-card" x="186" y="37" width="118" height="76"/>
+      <line x1="220" y1="101" x2="220" y2="124" stroke="#b7792b" stroke-width="1.8"/>
+      <text x="228" y="144" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">Unextractable <tspan fill="#b7792b">"seed"</tspan></text>
+      <text x="228" y="166" text-anchor="middle" font-size="13.5" fill="#5f6b7a">(cryptographic key)</text>
+      <line x1="314" y1="76" x2="372" y2="76" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <use href="#en-i-person" x="384" y="42" width="66" height="66" fill="#1f3a5f"/>
+      <text x="417" y="142" text-anchor="middle" font-size="16" fill="#1f2933">You</text>
+    </svg>
+  </figure>
+  <p>Second, the "seed" inside the card (a cryptographic key) must be built so it cannot be extracted. If that key leaked, anyone could impersonate the cardholder. On Japan's My Number Card, this key cannot be taken out of the card.</p>
+  <p>As long as you use the same seed, your nickname on a given site stays the same—even if you switch accounts or phones. For a blocked attacker to return, they need a nickname made from a different seed.</p>
+</section>
+
+<!-- 6 -->
+<section class="step" id="en-s6">
+  <h3 class="st"><span class="num">6</span><span>Why no middleman is needed</span></h3>
+  <p>A middleman could manage "one per person." But routing every login through a middleman exposes who uses which sites to that middleman.</p>
+  <p>Still, someone has to guarantee "one per person."</p>
+  <p>With a government card issued one per person, that guarantee is already settled at issuance. The key inside the card can produce only one nickname for any given site. That eliminates the middleman and makes for a more secure design.</p>
+  <div class="compare" role="group" aria-label="Comparison between routing every login through a middleman and APC's approach of proving locally on your own device">
+    <div class="col mid">
+      <h4>Example: routing every login through a middleman<b>The middleman sees every site you use</b></h4>
+      <svg viewBox="0 0 300 326" role="img" aria-label="Diagram showing a middleman who knows Alice visited Sites A and B, and Bob visited Sites A and C, before passing nicknames on to the sites.">
+        <use href="#en-i-person" x="122" y="12" width="56" height="56" fill="#1f3a5f"/>
+        <line x1="150" y1="74" x2="150" y2="104" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+        <rect x="52" y="110" width="196" height="102" rx="12" fill="#fdf6ee" stroke="#b7792b" stroke-width="2.5"/>
+        <text x="150" y="138" text-anchor="middle" font-size="17" font-weight="700" fill="#8a5a1f">Middleman</text>
+        <text x="150" y="166" text-anchor="middle" font-size="14.5" fill="#1f2933">Alice → A &amp; B</text>
+        <text x="150" y="192" text-anchor="middle" font-size="14.5" fill="#1f2933">Bob → A &amp; C</text>
+        <circle cx="244" cy="112" r="15" fill="#b7792b"/>
+        <text x="244" y="119" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">!</text>
+        <line x1="112" y1="214" x2="68" y2="244" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+        <line x1="188" y1="214" x2="232" y2="244" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+        <use href="#en-i-building" x="34" y="248" width="50" height="50" fill="#1f3a5f"/>
+        <use href="#en-i-building" x="216" y="248" width="50" height="50" fill="#1f3a5f"/>
+        <text x="59" y="318" text-anchor="middle" font-size="15" fill="#1f2933">Site A</text>
+        <text x="241" y="318" text-anchor="middle" font-size="15" fill="#1f2933">Site B</text>
+      </svg>
+      <p class="under">If the middleman is compromised, who used which site leaks.</p>
+    </div>
+    <div class="col apc">
+      <h4>APC<b>Prove it locally, send it directly</b></h4>
+      <svg viewBox="0 0 300 326" role="img" aria-label="Diagram showing the government involved only at issuance, while the user creates a proof locally with their card and phone and sends it directly to Sites A and B.">
+        <use href="#en-i-gov" x="6" y="26" width="42" height="42" fill="#9aa3ae"/>
+        <text x="27" y="88" text-anchor="middle" font-size="13.5" fill="#5f6b7a">Gov.</text>
+        <line x1="54" y1="46" x2="104" y2="46" stroke="#9aa3ae" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#en-arw-g)"/>
+        <text x="79" y="23" text-anchor="middle" font-size="12" fill="#5f6b7a">Issuance</text>
+        <text x="79" y="37" text-anchor="middle" font-size="12" fill="#5f6b7a">only</text>
+        <use href="#en-i-person" x="110" y="14" width="52" height="52" fill="#1f3a5f"/>
+        <use href="#en-i-card" x="168" y="24" width="58" height="37"/>
+        <use href="#en-i-phone" x="234" y="18" width="28" height="44" fill="#1f3a5f"/>
+        <text x="186" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">Make proof locally</text>
+        <line x1="112" y1="100" x2="62" y2="244" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+        <line x1="188" y1="100" x2="238" y2="244" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+        <text x="150" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">No one</text>
+        <text x="150" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">in between</text>
+        <text x="150" y="200" text-anchor="middle" font-size="12.5" fill="#5f6b7a">No contact</text>
+        <text x="150" y="216" text-anchor="middle" font-size="12.5" fill="#5f6b7a">with gov.</text>
+        <use href="#en-i-building" x="34" y="248" width="50" height="50" fill="#1f3a5f"/>
+        <use href="#en-i-building" x="216" y="248" width="50" height="50" fill="#1f3a5f"/>
+        <text x="59" y="318" text-anchor="middle" font-size="15" fill="#1f2933">Site A</text>
+        <text x="241" y="318" text-anchor="middle" font-size="15" fill="#1f2933">Site B</text>
+      </svg>
+      <p class="under">In APC, each site recognizes users by a nickname made for that site alone.</p>
+    </div>
+  </div>
+
+  <div class="key">
+    <p class="phrase"><span>Anonymity can be added later.</span><span>Uniqueness cannot.</span></p>
+    <p class="gloss"><span>Anonymity = hiding your name</span><span>Uniqueness = one per person</span></p>
+  </div>
+  <p class="after-key">Your phone can hide your name later, using techniques that prove a fact without revealing the details. But uniqueness—one card yielding only one nickname per site—has to be built into the government credential from the start. Without that property, there is no choice but to add a new middleman to keep track of registrations.</p>
+</section>
+
+<!-- 7 -->
+<section class="step" id="en-s7">
+  <h3 class="st"><span class="num">7</span><span>What supports "one per person" in today's card?</span></h3>
+  <p>Your phone sends a fixed question to the card. The card returns only an answer computed from the seed inside it. Your phone then mixes that answer with the site's name to produce a nickname unique to that site.</p>
+  <p>With today's My Number Card, there is only one valid answer to a given question (the card's signature uses what is called a deterministic signature, so the answer is fixed). Not even the cardholder can pick a different answer. If two valid answers existed, the cardholder could create two nicknames for the same site.</p>
+  <p>Your phone sends the site the nickname along with a proof that it was properly derived from a government card. To do this, the phone uses a "zero-knowledge proof (ZK)," which shows only that the nickname was derived correctly, without revealing the seed or the card's answer.</p>
+  <figure>
+    <svg viewBox="0 0 480 322" role="img" aria-label="Diagram showing the card and phone in your hands mixing the card's fixed answer with the site name to create a nickname and a proof, then sending only the nickname and proof out to the site.">
+      <rect x="6" y="6" width="468" height="218" rx="14" fill="#f7f9fc" stroke="#9aa3ae" stroke-width="1.8" stroke-dasharray="7 5"/>
+      <text x="22" y="32" font-size="14" font-weight="700" fill="#1f3a5f">In your hands (card &amp; phone)</text>
+      <text x="458" y="32" text-anchor="end" font-size="14" font-weight="700" fill="#b7792b">Never shown to the site</text>
+      <use href="#en-i-card" x="20" y="48" width="90" height="58"/>
+      <text x="65" y="128" text-anchor="middle" font-size="14.5" font-weight="700" fill="#b7792b">Card's seed</text>
+      <text x="65" y="148" text-anchor="middle" font-size="12.5" fill="#5f6b7a">Never leaves card</text>
+      <line x1="116" y1="77" x2="156" y2="77" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <text x="136" y="63" text-anchor="middle" font-size="12" fill="#5f6b7a">Question</text>
+      <rect x="162" y="55" width="84" height="44" rx="8" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="2"/>
+      <text x="204" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3a5f">Answer</text>
+      <text x="204" y="122" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f3a5f">Always the same</text>
+      <text x="264" y="85" text-anchor="middle" font-size="22" fill="#1f3a5f">+</text>
+      <rect x="282" y="55" width="130" height="44" rx="8" fill="#fff" stroke="#5d7fa8" stroke-width="2"/>
+      <text x="347" y="83" text-anchor="middle" font-size="15" fill="#1f2933">Site name A</text>
+      <path d="M204 130 V140 H347 V99" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+      <line x1="276" y1="140" x2="276" y2="160" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <text x="286" y="156" font-size="13.5" fill="#5f6b7a">Mix together</text>
+      <rect x="120" y="164" width="312" height="46" rx="10" fill="#fff" stroke="#1f3a5f" stroke-width="2.2"/>
+      <text x="138" y="193" font-size="15.5" font-weight="700" fill="#1f3a5f">Nickname 7QF2</text>
+      <text x="282" y="194" text-anchor="middle" font-size="20" fill="#1f3a5f">+</text>
+      <use href="#en-i-proof" x="302" y="169" width="36" height="36" fill="#1f3a5f"/>
+      <text x="346" y="193" font-size="15.5" font-weight="700" fill="#1f3a5f">Proof</text>
+      <line x1="276" y1="210" x2="276" y2="256" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+      <use href="#en-i-building" x="248" y="262" width="56" height="56" fill="#1f3a5f"/>
+      <text x="316" y="284" font-size="14" fill="#5f6b7a">Sent to the site:</text>
+      <text x="316" y="306" font-size="15" font-weight="700" fill="#1f3a5f">nickname &amp; proof</text>
+    </svg>
+    <figcaption>Because the answer is always the same, one card yields only one nickname per site.</figcaption>
+  </figure>
+
+  <details class="column">
+    <summary>What is a zero-knowledge proof, and why can't a nickname be forged?</summary>
+    <div class="a">
+      <p>Your phone sends the site two things: the computed "nickname," and a second output that lets the site verify the nickname was produced by following the right steps. That second output is called a "proof." With a zero-knowledge proof, the site simply checks the proof against the government's public key—without contacting the government—to verify that it is valid. Yet none of the ingredients used in the calculation (the card's answer or its certificate) are revealed to the site.</p>
+      <p>The proof establishes two things. First, the card produced the answer using a key certified by the government's certificate authority. Second, the nickname was derived properly from that answer and the site's name. Because a genuine answer can only be computed by the unextractable key inside the card, anyone without a card cannot forge a valid nickname and proof. And because there is only one valid answer, even a cardholder who tries to make a second nickname for the same site cannot produce a valid proof for it.</p>
+    </div>
+  </details>
+
+  <h4 class="sub">Do you have to tap the card every time?</h4>
+  <p>When you delegate to your phone, you only tap the card during initial setup and periodic renewal. At that moment, the card gives your phone an authorization to prove on its behalf, and the phone stores the answer used to derive nicknames.</p>
+  <p>A site verifies the proof just once on your first visit and registers a site-specific key from your phone under your nickname's slot. After that, whenever your phone connects, it proves possession of that key automatically at the connection entry point.</p>
+  <figure>
+    <svg viewBox="0 0 480 200" role="img" aria-label="Diagram showing that you tap the card to authorize your phone only at setup and renewal; for everyday connections, the phone proves your slot to each service without the card.">
+      <text x="92" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f">At setup &amp; renewal</text>
+      <use href="#en-i-card" x="14" y="62" width="80" height="52"/>
+      <path d="M104 76 q7 12 0 24" fill="none" stroke="#5d7fa8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M112 70 q11 18 0 36" fill="none" stroke="#5d7fa8" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#en-i-phone" x="124" y="52" width="44" height="68" fill="#1f3a5f"/>
+      <text x="92" y="148" text-anchor="middle" font-size="14" fill="#1f2933">Tap card to</text>
+      <text x="92" y="168" text-anchor="middle" font-size="14" fill="#1f2933">authorize phone</text>
+      <line x1="194" y1="14" x2="194" y2="186" stroke="#e3e6ea" stroke-width="2"/>
+      <text x="338" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1f3a5f">Everyday connections (no card)</text>
+      <use href="#en-i-phone" x="222" y="62" width="44" height="68" fill="#1f3a5f"/>
+      <line x1="274" y1="86" x2="366" y2="56" stroke="#1f3a5f" stroke-width="2" marker-end="url(#en-arw)"/>
+      <line x1="274" y1="96" x2="366" y2="100" stroke="#1f3a5f" stroke-width="2" marker-end="url(#en-arw)"/>
+      <line x1="274" y1="106" x2="366" y2="144" stroke="#1f3a5f" stroke-width="2" marker-end="url(#en-arw)"/>
+      <use href="#en-i-building" x="374" y="38" width="36" height="36" fill="#1f3a5f"/>
+      <use href="#en-i-building" x="374" y="82" width="36" height="36" fill="#1f3a5f"/>
+      <use href="#en-i-building" x="374" y="126" width="36" height="36" fill="#1f3a5f"/>
+      <text x="420" y="62" font-size="16" fill="#1f2933">A</text>
+      <text x="420" y="106" font-size="16" fill="#1f2933">B</text>
+      <text x="420" y="150" font-size="16" fill="#1f2933">C</text>
+      <text x="338" y="177" text-anchor="middle" font-size="13" fill="#5f6b7a">Phone proves it automatically</text>
+      <text x="338" y="193" text-anchor="middle" font-size="13" fill="#5f6b7a">at the connection entry point</text>
+    </svg>
+  </figure>
+</section>
+
+<!-- 8 -->
+<section class="step" id="en-s8">
+  <h3 class="st"><span class="num">8</span><span>Does it actually work?</span></h3>
+  <ol class="timeline">
+    <li>
+      <span class="when">October 2026</span>
+      <span class="what">Verified on a real My Number Card</span>
+      <p>With no middleman involved, we generated and verified nicknames and proofs directly (tapping the card each time).</p>
+    </li>
+    <li class="sim">
+      <span class="when">December 2026</span>
+      <span class="what">Validated phone delegation and integration at the connection entry point (TLS) in an emulated environment</span>
+      <p>Using an emulated card and a computer throttled to smartphone-class CPU and memory, we generated complete proofs end to end.</p>
+    </li>
+    <li>
+      <span class="when">December 2026</span>
+      <span class="what">Verified the full flow on a real iPhone and My Number Card</span>
+      <p>We confirmed that once you register the card on an iPhone, you can prove your slot at the connection entry point and open a site without the card.</p>
+    </li>
+    <li class="next">
+      <span class="when">Next</span>
+      <span class="what">Exploring a generalization into the next TLS standard (zk-mTLS)</span>
+      <p>We are exploring whether this approach can become the next standard for the padlock (TLS). We call it <span class="nw">zk-mTLS</span>. A demo with a real card already works. Before people can use it in everyday browsers, the browsers themselves need to support it.</p>
+    </li>
+  </ol>
+</section>
+
+<div class="summary sum2">
+  <p class="sum-label">PART 2 SUMMARY</p>
+  <p class="sum-title">Uniqueness ("one per person") has to be built into the government credential from the start.</p>
+  <p class="sum-foot">In today's My Number Card, "always the same answer" is what makes that possible. Beyond Japan, 11 other countries and territories—including Germany, Italy, and Taiwan—can already run APC with their existing cards (see the <a href="../country-report.en.html?lang=en" data-site-link>country report</a> and <a href="../country-report-2.en.html?lang=en" data-site-link>Part 2</a>).</p>
+</div>
+
+<div class="part" id="en-part3">
+  <p class="part-no">PART 3</p>
+  <h2 class="part-title" id="en-section-3" data-section="3">What we found: what society needs</h2>
+  <p class="part-lead">Two requests—for governments worldwide and for phone makers.</p>
+</div>
+
+<!-- 9 -->
+<section class="step" id="en-s9">
+  <h3 class="st"><span class="num">9</span><span>What we need before the design of Japan's next card is locked in</span></h3>
+  <p>In Japan, for example, APC works because today's My Number Card can return "always the same answer" (a deterministic signature). The next-generation My Number Card (targeted for introduction in Japan's fiscal year 2029, i.e., April 2029–March 2030) is slated to switch to a different signature scheme. Whether "always the same answer" survives will be decided in the upcoming design.</p>
+  <p class="closing">Once an ID card is issued, it stays in circulation for years in any country. That is why we are making two requests now—one to governments worldwide and one to phone makers.</p>
+
+  <div class="ask">
+    <div class="ask-head">
+      <svg viewBox="0 0 150 60" role="img" aria-label="A government issuing credentials to cards and phones">
+        <use href="#en-i-gov" x="0" y="6" width="46" height="46" fill="#1f3a5f"/>
+        <line x1="50" y1="30" x2="72" y2="30" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+        <use href="#en-i-card" x="78" y="12" width="44" height="28"/>
+        <use href="#en-i-phone" x="126" y="14" width="22" height="34" fill="#1f3a5f"/>
+      </svg>
+      <p class="ask-title">To governments worldwide: build a one-per-person <span class="nw">"nickname source"</span> into the credential from the start.</p>
+    </div>
+    <p class="ask-body">Issuance systems that give one key per person can be reused as they are in any country. If your current ID already has the property of returning a single valid answer, please preserve it in the next generation; if not, please build it into the next design. In Japan, please preserve this property in the next-generation card as well. A card can return its nickname-derivation answer separately from everyday signatures. On a phone's chip, the OS can open this capability only to wallets it has authorized. On a physical card, the card can verify a dedicated key held by the wallet and return the answer in a form only that wallet can read.</p>
+    <ul class="conds">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#en-i-person" x="2" y="4" width="30" height="30" fill="#1f3a5f"/><circle cx="31" cy="30" r="8" fill="#b7792b"/><text x="31" y="34.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text></svg>
+        <div><b>One per person</b><span>The issuer registers only one credential per person across cards and phones combined, and handles replacements at an in-person counter.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#en-i-lock" x="0" y="0" width="40" height="40"/></svg>
+        <div><b>Unextractable</b><span>The key is generated inside the card or phone, and the issuer never holds a copy.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#en-i-same" x="0" y="0" width="40" height="40"/></svg>
+        <div><b>Always the same answer</b><span>The same destination always gets the same answer. Alternatively, the issuer can certify that the chip produces only answers determined by a single secret per credential. In that case, the nickname stays the same even if the signature attached to the answer changes every time. This approach can also be combined with quantum-resistant signatures.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#en-i-proof" x="2" y="2" width="36" height="36" fill="#1f3a5f"/></svg>
+        <div><b>Verifiable without contacting the government</b><span>A site can verify that a credential was issued by the government using only a public key.</span></div>
+      </li>
+    </ul>
+    <p class="note">Country-by-country recommendations: <a href="../country-report.en.html?lang=en" data-site-link>31 countries and territories</a> / <a href="../country-report-2.en.html?lang=en" data-site-link>164 other countries</a></p>
+  </div>
+
+  <div class="ask maker">
+    <div class="ask-head">
+      <svg viewBox="0 0 124 60" role="img" aria-label="A phone's secure area returning always the same answer">
+        <use href="#en-i-phone" x="4" y="4" width="34" height="52" fill="#1f3a5f"/>
+        <use href="#en-i-lock" x="11" y="13" width="20" height="20"/>
+        <line x1="46" y1="30" x2="72" y2="30" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#en-arw)"/>
+        <use href="#en-i-same" x="78" y="10" width="40" height="40"/>
+      </svg>
+      <p class="ask-title">To phone makers (especially Apple): provide a dedicated capability so government-authorized wallets can ask the phone's secure area for <span class="nw">"always the same answer."</span></p>
+    </div>
+    <p class="ask-body">Even in countries that do not issue physical ID cards, if the government approves just one phone key per person at an in-person counter, that key can take the card's place.</p>
+    <ul class="conds">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#en-i-phone" x="8" y="4" width="20" height="31" fill="#5d7fa8"/><circle cx="30" cy="30" r="8" fill="#1f3a5f"/><path d="M26 30 L29 33 L34.5 27" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Android</b><span>On supported models, keys inside the secure area (such as StrongBox) can already produce "always the same answer" signatures.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#en-i-phone" x="8" y="4" width="20" height="31" fill="#5d7fa8"/><circle cx="30" cy="30" r="8" fill="#b7792b"/><path d="M26 30 H33 M30 27 L33 30 L30 33" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Apple</b><span>The iPhone version of Japan's My Number Card (a digital version of the card stored on the iPhone) already uses "always the same answer" signatures inside the phone's secure area for government credentials (the Secure Element). Please build on that capability so authorized wallets can request per-site answers.</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="step" id="en-s10">
+  <h3 class="st"><span class="num">10</span><span>Frequently asked questions</span></h3>
+  <details>
+    <summary>Couldn't we just put a middleman in between to make users anonymous?</summary>
+    <div class="a">
+      <p>If a middleman hands out nicknames on every login, that middleman sees who uses which sites. Users are left trusting that the middleman will never use that information for anything else. In APC, your phone computes the nickname locally and sends it directly, so it works without a middleman (see section 6).</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Are my national ID number (12-digit My Number) or name sent to websites?</summary>
+    <div class="a">
+      <p>No. APC uses the card's login key. Your phone sends the site only a nickname for that site and a proof such as "this came from a Japanese My Number Card." That proof indicates the issuer (which is not the same as citizenship); your name, 12-digit number, and certificate never leave your device.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>What happens if my card or phone is lost or stolen?</summary>
+    <div class="a">
+      <p>If you lose your phone, you can register a new phone with the same card and keep the same nicknames. If you lose your card, you get a replacement at a local government counter, and the new card gives you new nicknames. Anyone who steals your card or phone still needs your PIN or face authentication to use it. Immediately revoking a lost phone or card remains open work.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Is this meant to lock AI out?</summary>
+    <div class="a">
+      <p>No. This is a system for humans and AI to use the web together. A site counts both your own actions and those of an AI working for you under the same "one person's slot." What APC aims to stop is a single person pretending to be ten thousand.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Can the government track me?</summary>
+    <div class="a">
+      <p>APC never tells the government which sites you visit, and sites verify proofs without contacting the government. With today's My Number Card, the issuing agency generates and writes the key onto the card, relying on its own operational rules for how keys are handled afterward. If the issuer kept a copy, it could match a site's nickname back to you. That is why the author recommends generating the key inside the card itself in the next generation.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Can "one per person" be guaranteed completely?</summary>
+    <div class="a">
+      <p>No. If several people share one card, they share one slot; if an attacker collects other people's cards or obtains reissued cards, they gain more slots. Even so, an attacker cannot spin up ten thousand slots the way they copy accounts today. APC is a tool for curbing the scale of attacks within real-world constraints. For now, card theft and resale are curbed by PINs and in-person counter procedures; ways to close those loopholes at the root are discussed in the <a href="../paper.html?lang=en" data-site-link>paper</a> (§7).</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>What happens if I get banned?</summary>
+    <div class="a">
+      <p>The same seed can only produce the same nickname on a given site, so creating a new account puts you right back in the same slot. Returning under a different slot requires a nickname made from a different seed—which means real-world effort, such as getting a card reissued at an in-person counter or obtaining someone else's card. Each site decides its own rules for banning, and you can still use every other site as usual. Because a ban follows the slot, there must also be a way to rescue users from wrongful bans.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Why not use a passport or a hardware key like a YubiKey?</summary>
+    <div class="a">
+      <p>A passport is designed for face-to-face checks—like at an airport—to confirm that the booklet and its data are genuine, while an officer compares your face to the photo. What APC needs is a way for a site to know online that it is seeing "the same key as before." Because their purposes differ, passport chips do not provide an "always the same answer" function. APC needs a key that can return a fixed answer, though it does not have to be a card: a hardware key like a YubiKey or a key inside a phone can serve in its place if a government approves only one per person at an in-person counter.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Is the idea behind APC new?</summary>
+    <div class="a">
+      <p>The idea of deriving separate per-purpose nicknames from a card's signature has appeared before—for instance, in research on electronic voting. APC applies it so websites can count one person's slot at the connection entry point without knowing anyone's name. The author has verified nickname proofs on a real My Number Card and, pairing the card with an iPhone, has run the check at the connection entry point end to end.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Are there ways to fix a unique nickname other than using a card's signature?</summary>
+    <div class="a">
+      <p>Yes. When designing a new ID from scratch, a government can certify one sealed "nickname source" per person that only the holder knows. Either way, uniqueness ("one per person") is built into the credential from the start. APC has the advantage of working with how cards are already issued today. By contrast, a design that carries over the "nickname source" keeps the same nicknames—and any bans—even after you replace your card.</p>
+    </div>
+  </details>
+</section>
+
+<footer class="end">
+  <p class="more">Want the full details (for specialists)? <span class="nw"><a href="../paper.html?lang=en" data-site-link>Paper draft (preprint)</a></span> / <span class="nw"><a href="../appendix.html?lang=en" data-site-link>Appendix</a></span> / <span class="nw"><a href="../country-report.en.html?lang=en" data-site-link>Country report</a></span></p>
+  <p>In the paper and appendix, this explainer's "seed" is called the "root key," the card's "answer" is called a "fixed signature," and the property of having a single valid answer is called "unique output."</p>
+  <p>APC stands for Anonymous Personhood Credentials.</p>
+  <p><span class="nw">Author: Kai Aoki.</span> Selected for the Mitou Advanced Program (FY 2026) of IPA, the Information-technology Promotion Agency, Japan. <span class="nw">Version 2.4 (December 2026).</span></p>
+</footer>
+
+
+</div>
+</section></main>
+<footer class="site-footer"><div class="site-footer__inner">
+<p><span data-language="ja">青木 海（Kai Aoki）</span><span data-language="en" lang="en">Kai Aoki</span></p>
+<p><span data-language="ja">本稿は著者個人の見解であり、所属組織を代表しない</span><span data-language="en" lang="en">Views expressed are the author's own and do not represent any affiliated organization</span></p>
+<p><a href="https://github.com/apc-public/apc-draft">GitHub</a></p>
+</div></footer>
+<div class="visually-hidden" role="status" aria-live="polite" id="language-status"></div>
+</body></html>

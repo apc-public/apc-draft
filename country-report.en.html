@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja" data-page="country-report"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>各国調査｜APC プレプリント</title><meta name="description" content="Kai Aoki. Anonymity Can Be Added Later; Uniqueness Cannot — Anonymous Personhood Credentials (APC) for the AI Era — Scheme Trade-offs and Requirements for Next-Generation Government Credentials. Preprint Draft v3.2 (January 1, 2027).">
+<meta property="og:type" content="article"><meta property="og:title" content="Country report | APC Preprint"><meta property="og:description" content="Kai Aoki. Anonymity Can Be Added Later; Uniqueness Cannot — Anonymous Personhood Credentials (APC) for the AI Era — Scheme Trade-offs and Requirements for Next-Generation Government Credentials. Preprint Draft v3.2 (January 1, 2027)."><meta property="og:url" content="https://apc-public.github.io/apc-draft/country-report.en.html">
+<link rel="canonical" href="https://apc-public.github.io/apc-draft/country-report.en.html"><link rel="alternate" hreflang="ja" href="https://apc-public.github.io/apc-draft/country-report.en.html?lang=ja"><link rel="alternate" hreflang="en" href="https://apc-public.github.io/apc-draft/country-report.en.html?lang=en"><link rel="alternate" hreflang="x-default" href="https://apc-public.github.io/apc-draft/country-report.en.html">
+<script>(() => {
+  const valid = (value) => value === "ja" || value === "en";
+  window.apcResolveLanguage = () => {
+    const explicit = new URLSearchParams(location.search).get("lang");
+    if (valid(explicit)) return explicit;
+    try {
+      const saved = localStorage.getItem("apc-language");
+      if (valid(saved)) return saved;
+    } catch { /* Browser preferences remain usable when storage is disabled. */ }
+    for (const locale of navigator.languages || [navigator.language]) {
+      const language = locale.toLowerCase().split("-")[0];
+      if (valid(language)) return language;
+    }
+    return "en";
+  };
+  document.documentElement.lang = window.apcResolveLanguage();
+})();
+</script>
+<link rel="stylesheet" href="./assets/country-report.css"><link rel="stylesheet" href="./assets/site.css"><script src="./assets/site.js" defer></script>
+</head><body class="page-country-report" data-title-ja="各国調査｜APC プレプリント" data-title-en="Country report | APC Preprint">
+<a class="skip-link" href="#reader"><span data-language="ja">本文へ移動</span><span data-language="en" lang="en">Skip to main content</span></a>
+<header class="site-header"><div class="site-header__inner">
+<a class="site-title" href="./" data-site-link><span data-language="ja">APC プレプリント</span><span data-language="en" lang="en">APC Preprint</span></a>
+<nav class="site-nav" aria-label="サイト / Site"><ul class="site-nav__list"><li><a class="site-nav__item" href="./" data-site-link><span data-language="ja">概要</span><span data-language="en" lang="en">Overview</span></a></li><li><a class="site-nav__item" href="./explainer/" data-site-link><span data-language="ja">図解</span><span data-language="en" lang="en">Explainer</span></a></li><li><a class="site-nav__item" href="./paper.html" data-site-link><span data-language="ja">論文</span><span data-language="en" lang="en">Paper</span></a></li><li><a class="site-nav__item" href="./appendix.html" data-site-link><span data-language="ja">付録</span><span data-language="en" lang="en">Appendix</span></a></li></ul></nav>
+<ul class="language-switch" aria-label="Language"><li><a href="?lang=ja" lang="ja" hreflang="ja" data-language-choice="ja">日本語</a></li><li><a href="?lang=en" lang="en" hreflang="en" data-language-choice="en">English</a></li></ul>
+</div></header>
+<div class="reader">
+<aside class="toc"><details class="toc__details"><summary class="toc__summary"><span data-language="ja">目次</span><span data-language="en" lang="en">Contents</span></summary><nav aria-label="目次 / Contents"><ol class="toc__list" lang="en"><li><a href="#en-section-1">1. What a trust anchor needs</a></li><li><a href="#en-section-2">2. Jurisdictions at a glance</a></li><li><a href="#en-section-3">3. Recommendations</a></li><li><a href="#en-section-4">Sources</a></li></ol></nav></details></aside>
+<main id="reader" class="document-content"><p class="english-only" data-language="ja">この調査は英語版のみ公開しています。</p><p class="file-links"><span><span data-language="ja">ダウンロード：</span><span data-language="en" lang="en">Download: </span><a href="./downloads/country-report.en.pdf" download>PDF</a> / <a href="./downloads/country-report.en.md" download>Markdown</a></span></p><section class="edition" lang="en" data-english-only><div class="paper">
+<h1>APC trust anchors by country</h1>
+<p class="subtitle">Which government credentials can anchor Anonymous Personhood Credentials, and what each government should do</p>
+<p class="author">Kai Aoki</p>
+<p class="meta">December 2026 | Companion to the preprint "Anonymity Can Be Added Later; Uniqueness Cannot" | Surveyed from primary sources (card specifications, certificate policies, ministry pages, official middleware)</p>
+<div class="abstract">
+<p><strong>Summary.</strong> APC lets any online service count &quot;one person's slot&quot; without learning who the person is. It needs a government credential that gives each person one hardware key and lets that key produce one fixed pseudonym per service. Six jurisdictions already issue such a credential: <strong>Japan, Italy, Spain, Finland and Taiwan</strong> issue cards with RSA PKCS#1 v1.5 holder keys, and <strong>Germany's</strong> eID card computes a per-sector pseudonym on the chip. <strong>Belgium, Portugal and Estonia</strong> moved from RSA to ECDSA and lost the property. Most other countries are building phone wallets or mobile driver's licenses; adding one operation and a one-key-per-person rule to those designs makes them usable. The single highest-leverage change is in the <strong>EU Digital Identity Wallet</strong>: one person-bound pseudonym per relying party reaches all 27 member states at once. In the <strong>United States</strong>, because Apple and Google are domestic, the government can require a unique-output operation from both platforms and certify one key per person in the phone's secure hardware.</p>
+</div>
+<h2 id="en-section-1" data-section="1">1. What a trust anchor needs</h2>
+<ol>
+<li><strong>One per person.</strong> Issued after an identity check, at most one valid credential per person. Commercial certificates that a person can buy several of do not qualify.</li>
+<li><strong>Key in hardware.</strong> The holder key lives in a chip (a card, or the phone's secure hardware: its secure element or enclave) and cannot be exported. Remote signing on a central server does not qualify.</li>
+<li><strong>One fixed pseudonym per service.</strong> A <strong>unique output</strong> — a fixed key and input give exactly one valid output (an RSA PKCS#1 v1.5 signature, or a VRF output); a <strong>chip-computed scoped pseudonym</strong> (Germany's Restricted Identification); or a per-service pseudonym derived from <strong>one certified secret per person</strong>. ECDSA, EdDSA and RSA-PSS signatures alone do not qualify: the signer can produce many valid signatures for the same message.</li>
+<li><strong>Verifiable offline.</strong> Public CA keys suffice; nobody queries the government at use time. Publishing revocation data lets verifiers drop revoked keys sooner.</li>
+</ol>
+<p>Each jurisdiction falls into one of three groups:</p>
+<ul>
+<li><strong>A — Usable today.</strong> The credential meets all four requirements.</li>
+<li><strong>B — Extend.</strong> A hardware credential exists or is being built, but it lacks requirement 3 (and often a one-key-per-person rule). Add a fixed-pseudonym operation to the next generation.</li>
+<li><strong>C — Build.</strong> Nothing to extend. After an in-person identity check, certify one key per person on a card or in the phone's secure hardware, with a unique-output operation or a chip-computed scoped pseudonym.</li>
+</ul>
+<h2 id="en-section-2" data-section="2">2. Jurisdictions at a glance</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table"><table class="k idx">
+<caption>Table 1. Government credentials as APC trust anchors (December 2026)</caption>
+<thead><tr><th>Jurisdiction</th><th>Credential</th><th>Holder-key operation</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Australia</td><td>State mobile driver's licenses (Queensland, NSW)</td><td>Not published</td><td>B — Extend</td></tr>
+<tr><td>Austria</td><td>ID Austria (6.3 million), eAusweise</td><td>Central signing; phone keys ES256 (PS256 fallback)</td><td>B — Extend</td></tr>
+<tr><td>Belgium</td><td>eID card</td><td>Applet 1.8 (current): ECDSA P-384. Applet 1.7: RSA PKCS#1 v1.5</td><td>B — Extend (old RSA cards: A)</td></tr>
+<tr><td>Brazil</td><td>CIN (QR-verified document)</td><td>—</td><td>C — Build</td></tr>
+<tr><td>Canada</td><td>GC Wallet (beta)</td><td>Not published</td><td>B — Extend</td></tr>
+<tr><td>China</td><td>Public-security network eID on chip cards</td><td>SM2 (elliptic curve)</td><td>B — Extend</td></tr>
+<tr><td>Czech Republic</td><td>eObčanka identification certificate</td><td>Closed national system; operation not published</td><td>B — Extend</td></tr>
+<tr><td>Denmark</td><td>MitID; AltID wallet with device-bound keys</td><td>mDoc device keys</td><td>B — Extend</td></tr>
+<tr><td>Estonia</td><td>ID card (2018 and 2025 generations)</td><td>ECDSA P-384</td><td>B — Extend</td></tr>
+<tr><td>European Union</td><td>EUDI Wallet (Regulation 2024/1183)</td><td>WebAuthn pseudonyms; no guarantee of one pseudonym per relying party</td><td>B — Extend</td></tr>
+<tr><td>Finland</td><td>ID card, Citizen Certificate signature key</td><td>RSA-3072, PKCS#1 v1.5</td><td>A — Usable today</td></tr>
+<tr><td>France</td><td>CNIe with France Identité (over 5 million users)</td><td>No public holder-key operation</td><td>B — Extend</td></tr>
+<tr><td>Germany</td><td>eID card (Personalausweis, about 70 million eID-capable documents)</td><td>Chip-computed sector pseudonym (Restricted Identification)</td><td>A — Usable today</td></tr>
+<tr><td>India</td><td>Aadhaar mDoc in the Aadhaar App</td><td>P-256 wallet keys; holder profile not published</td><td>B — Extend</td></tr>
+<tr><td>Ireland</td><td>Government Digital Wallet (pilot)</td><td>Not published</td><td>B — Extend</td></tr>
+<tr><td>Israel</td><td>Biometric smart ID card, authentication key</td><td>RSA; padding not published</td><td>B — Extend (A if PKCS#1 v1.5)</td></tr>
+<tr><td>Italy</td><td>CIE 3.0, authentication key</td><td>RSA-2048, PKCS#1 v1.5</td><td>A — Usable today</td></tr>
+<tr><td>Japan</td><td>My Number Card, user-authentication key (over 100 million cards)</td><td>RSA-2048, PKCS#1 v1.5</td><td>A — Usable today</td></tr>
+<tr><td>Netherlands</td><td>ID card and driver's license eID (DigiD High)</td><td>Polymorphic identity; holder operation not published</td><td>B — Extend</td></tr>
+<tr><td>New Zealand</td><td>RealMe (online service)</td><td>—</td><td>C — Build</td></tr>
+<tr><td>Norway</td><td>MinID (state online login only; high-assurance eIDs are private)</td><td>—</td><td>C — Build</td></tr>
+<tr><td>Poland</td><td>e-dowód (over 11 million holders); one valid card per citizen</td><td>ECDSA P-384, key generated by the issuer</td><td>B — Extend</td></tr>
+<tr><td>Portugal</td><td>Cartão de Cidadão</td><td>2024 generation: ECDSA. Earlier cards: RSA PKCS#1 v1.5</td><td>B — Extend (old RSA cards: A)</td></tr>
+<tr><td>Singapore</td><td>Singpass app authentication key (5.5 million accounts)</td><td>Not published</td><td>B — Extend</td></tr>
+<tr><td>South Korea</td><td>Mobile resident registration card (2025, first issued in person)</td><td>Not published</td><td>B — Extend</td></tr>
+<tr><td>Spain</td><td>DNIe 3.0, authentication key</td><td>RSA-2048, PKCS#1 v1.5</td><td>A — Usable today</td></tr>
+<tr><td>Sweden</td><td>SverigeID (launched December 2026)</td><td>Not published; relying parties use online OpenID Connect</td><td>B — Extend</td></tr>
+<tr><td>Switzerland</td><td>e-ID in swiyu (planned)</td><td>Batches of ECDSA P-256 keys</td><td>B — Extend</td></tr>
+<tr><td>Taiwan</td><td>MOICA Citizen Digital Certificate card</td><td>RSA, PKCS#1 v1.5</td><td>A — Usable today</td></tr>
+<tr><td>United Kingdom</td><td>GOV.UK Wallet mobile driver's license (planned for 2027)</td><td>EdDSA device signatures</td><td>B — Extend</td></tr>
+<tr><td>United States</td><td>State mobile driver's licenses in Apple and Google wallets</td><td>ECDSA device keys, one per device (iPhone and Watch get separate keys)</td><td>B — Extend</td></tr>
+</tbody></table></div>
+<p><em>Scope.</em> Jurisdictions were selected from the affiliations of participants in relevant IETF working groups and RFC authors, plus the EU framework. Group A means the credential's holder operation and issuance meet all four requirements; only Japan has been integrated and tested with APC. Coverage figures are as published by each government and count documents or accounts, not active keys.</p>
+<h2 id="en-section-3" data-section="3">3. Recommendations</h2>
+<h3>A — Usable today</h3>
+<ul>
+<li><strong>Japan.</strong> Your My Number Card can anchor APC today. Keep a unique-output operation in the next card (planned for FY2029, moving to ECDSA P-384), generate keys on the chip, and publish revocation data that any verifier can use offline.</li>
+<li><strong>Germany.</strong> Your eID card can anchor APC today through Restricted Identification. Authorize APC services to use it, and keep a person-bound scoped pseudonym in your EUDI wallet rather than a key in a remote HSM.</li>
+<li><strong>Italy.</strong> Your CIE 3.0 can anchor APC today. Carry its RSA PKCS#1 v1.5 operation, or a chip-computed scoped pseudonym, into IT-Wallet.</li>
+<li><strong>Spain.</strong> Your DNIe 3.0 can anchor APC today. Keep its RSA PKCS#1 v1.5 operation in later cards and in MiDNI.</li>
+<li><strong>Finland.</strong> Your ID card's RSA signature key can anchor APC today. Keep a unique-output operation in your EUDI wallet.</li>
+<li><strong>Taiwan.</strong> Your MOICA card can anchor APC today. Publish the exact holder-signature profile, and give the mobile credential the same property.</li>
+</ul>
+<h3>B — Extend: add one operation</h3>
+<p>Every credential below lacks the same thing: <strong>a fixed-pseudonym operation</strong> bound to one person across devices — a unique output (an RSA PKCS#1 v1.5 signature or a VRF output), a chip-computed scoped pseudonym, or a pseudonym derived from one certified secret per person. EU member states inherit it if the EU adds it to the EUDI Wallet; their entries below cover their own cards and wallets.</p>
+<ul>
+<li><strong>European Union.</strong> Standardize in the Architecture and Reference Framework a hardware-enforced, person-bound pseudonym: exactly one per relying party, bound to the Person Identification Data (PID) and stable across wallet reissuance and devices. This single change reaches the wallets of all 27 member states.</li>
+<li><strong>Belgium, Portugal, Estonia.</strong> Moving to ECDSA removed the unique output your earlier RSA cards had. Restore a fixed-pseudonym operation in the next card generation.</li>
+<li><strong>Poland.</strong> Add a fixed-pseudonym operation to e-dowód, and generate holder keys on the chip rather than at the issuer.</li>
+<li><strong>Czech Republic.</strong> Open the eObčanka identification credential with a fixed-pseudonym operation and a public certificate chain.</li>
+<li><strong>France, Netherlands, Sweden, Denmark.</strong> Bind one certified hardware key or secret per person to France Identité, the Dutch eID (and NL Wallet), SverigeID and AltID; add a fixed-pseudonym operation; and publish each verification profile.</li>
+<li><strong>Austria, Switzerland.</strong> Certify one non-exportable secret per person across all wallet keys and devices (ID Austria and eAusweise; swiyu), and derive the fixed per-service pseudonym from it.</li>
+<li><strong>United States.</strong> Certify one active key per person in the phone's secure hardware, across devices. Apple and Google are domestic; the federal government or the states can require a unique-output operation from both platforms.</li>
+<li><strong>United Kingdom, Canada, Ireland, Australia.</strong> Before GOV.UK Wallet, GC Wallet, Ireland's Government Digital Wallet and the state mobile driver's licenses reach scale, require one active hardware key per person and a fixed-pseudonym operation.</li>
+<li><strong>China, India.</strong> Add a fixed-pseudonym operation to China's SM2 chip-card eID and India's Aadhaar mDoc. China can also provide it in the phone's secure hardware through domestic makers such as Huawei.</li>
+<li><strong>South Korea, Singapore.</strong> Publish the holder-key profile of the mobile resident registration card and of Singpass, and add a fixed-pseudonym operation. South Korea can also provide it in the phone's secure hardware through Samsung.</li>
+<li><strong>Israel.</strong> Publish the biometric ID card's RSA padding scheme. If it is PKCS#1 v1.5, the card is usable today.</li>
+</ul>
+<h3>C — Build</h3>
+<ul>
+<li><strong>Norway, New Zealand, Brazil.</strong> After an in-person identity check, certify one key per person on a card or in the phone's secure hardware, with a unique-output operation or a chip-computed scoped pseudonym.</li>
+</ul>
+<h2 id="en-section-4" data-section="4">Sources</h2>
+<ul>
+<li><strong>Australia</strong>: <a href="https://dlpki.qld.gov.au/">Queensland mDL PKI</a>.</li>
+<li><strong>Austria</strong>: <a href="https://www.id-austria.gv.at/de/developer/technische-konzepte/sicherheitskonzepte">ID Austria security concepts</a>; <a href="https://www.id-austria.gv.at/en/verwenden/eausweise">eAusweise</a>.</li>
+<li><strong>Belgium</strong>: <a href="https://github.com/Fedict/eid-mw/blob/master/doc/sdk/documentation/Applet%201.8%20eID%20Cards/Public_Belpic_Applet_v1%208_Ref_Manual_v1%20.pdf">Applet 1.8 reference manual</a>.</li>
+<li><strong>Brazil</strong>: <a href="https://www.gov.br/pt-br/servicos/verificar-validade-de-qr-code-da-carteira-de-identidade-nacional">CIN QR verification</a>.</li>
+<li><strong>Canada</strong>: <a href="https://search.open.canada.ca/qpnotes/record/esdc-edsc%2CPA-SD_013_20260106">ESDC note on GC Wallet</a>.</li>
+<li><strong>China</strong>: <a href="https://www.cac.gov.cn/2015-04/30/c_1115143717.htm">CAC on citizen network eID</a>.</li>
+<li><strong>Czech Republic</strong>: <a href="https://mv.gov.cz/clanek/podminky-pouziti-obcanskeho-prukazu-se-strojove-citelnymi-udaji-a-s-kontaktnim-elektronickym-cipem-pro-ucely-elektronicke-identifikace-a-doporucena-bezpecnostni-opatreni.aspx">Ministry of the Interior</a>.</li>
+<li><strong>Denmark</strong>: <a href="https://digst.dk/media/ladbnf2s/om-altid.pdf">AltID</a>.</li>
+<li><strong>Estonia</strong>: <a href="https://www.skidsolutions.eu/upload/files/SK-CPR-ESTEID2018-EN-v1_3_20220217.pdf">ESTEID2018 certificate profile</a>; <a href="https://www.id.ee/en/article/id-card-documentation-2/">ID card documentation</a>.</li>
+<li><strong>European Union</strong>: <a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng">Regulation (EU) 2024/1183</a>; <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/blob/main/docs/discussion-topics/e-pseudonyms-including-user-authentication-mechanism.md">ARF discussion topic E: pseudonyms</a>.</li>
+<li><strong>Finland</strong>: <a href="https://dvv.fi/documents/16079645/17324992/S4-1v42.pdf/fa2ea46c-4161-9b93-628e-5328a9cd043f/S4-1v42.pdf">FINEID S4-1 v4.2</a>; <a href="https://poliisi.fi/en/how-to-use-the-identity-card">Police, ID card</a>.</li>
+<li><strong>France</strong>: <a href="https://france-identite.gouv.fr/actualite/5M-utilisateurs-FI.html">France Identité</a>.</li>
+<li><strong>Germany</strong>: <a href="https://www.bsi.bund.de/EN/Themen/Oeffentliche-Verwaltung/Elektronische-Identitaeten/Online-Ausweisfunktion/online-ausweisfunktion_node.html">BSI, online ID function</a>; <a href="https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03110/tr-03110.html">BSI TR-03110</a>.</li>
+<li><strong>India</strong>: <a href="https://docs.uidai.gov.in/readme/verifiable-credential-specifications/iso-18013-5-aadhaar-mdoc-specs">Aadhaar mDoc specification</a>.</li>
+<li><strong>Ireland</strong>: <a href="https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/government-digital-wallet-interoperability/">Government Digital Wallet</a>.</li>
+<li><strong>Israel</strong>: <a href="https://www.igcas.gov.il/cp/CP_Auth_260613.pdf">authentication certificate policy</a>.</li>
+<li><strong>Italy</strong>: <a href="https://www.cartaidentita.interno.gov.it/policy/cittadini_cps.pdf">CIE CPS</a>; <a href="https://github.com/italia/cie-middleware">official CIE middleware</a>.</li>
+<li><strong>Japan</strong>: <a href="https://www.jpki.go.jp/ca/pdf/auth_cps.pdf">JPKI user-authentication CPS</a>; <a href="https://www.digital.go.jp/speech/minister-251205-01">Digital Agency, 5 Dec 2025</a>.</li>
+<li><strong>Netherlands</strong>: <a href="https://www.digid.nl/en/login-methods/identity-document">DigiD identity document login</a>.</li>
+<li><strong>New Zealand</strong>: <a href="https://www.digitalidentity.dia.govt.nz/services/realme-verified">RealMe verified identity</a>.</li>
+<li><strong>Norway</strong>: <a href="https://www.digdir.no/digital-identitet/hvordan-far-du-en-eid/4701">Digdir, how to get an eID</a>.</li>
+<li><strong>Poland</strong>: <a href="https://www.gov.pl/attachment/16c6dd3f-3024-4f2b-96db-c8d5e8b5679c">certification policy</a>; <a href="https://www.gov.pl/web/ia/dokument-potwierdzajacy-tozsamosc-i-obywatelstwo3">one valid ID card</a>.</li>
+<li><strong>Portugal</strong>: <a href="https://github.com/amagovpt/autenticacao.gov/blob/master/pteid-mw-pt/_src/eidmw/eidlib/eidlib.h">official middleware SDK</a>.</li>
+<li><strong>Singapore</strong>: <a href="https://developer.singpass.gov.sg/products/singpass-login">Singpass developer documentation</a>.</li>
+<li><strong>South Korea</strong>: <a href="https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000009&amp;nttId=117219">Ministry of the Interior and Safety, 21 Apr 2025</a>.</li>
+<li><strong>Spain</strong>: <a href="https://www.dnielectronico.es/PDFs/Manual_de_Comandos_para_Desarrolladores_102.pdf">DNIe developer command manual</a>; <a href="https://www.dnielectronico.es/PDFs/Politicas_de_certificacion_v3.4.pdf">DNIe certification policy</a>.</li>
+<li><strong>Sweden</strong>: <a href="https://polisen.se/sverigeid">SverigeID</a>; <a href="https://www.swedenconnect.se/anslut-till-sweden-connect/erbjud-inloggning-med-sverigeid">Sweden Connect</a>.</li>
+<li><strong>Switzerland</strong>: <a href="https://github.com/swiyu-admin-ch/community/blob/main/tech-concepts/e-id-key-management-batch-issuance-and-renewal.md">e-ID key management</a>.</li>
+<li><strong>Taiwan</strong>: <a href="http://moica.nat.gov.tw/download/File/MOICA-114.pdf">MOICA CPS</a>; <a href="https://github.com/ethereum/zkID/blob/81b26d0c899ceb5e2435714c1b6804e2bc5e0c50/wallet-unit-poc/circom/SPEC.md">zkID circuit specification (PKCS#1 v1.5 card signatures)</a>.</li>
+<li><strong>United Kingdom</strong>: <a href="https://docs.wallet.service.gov.uk/verify-credentials/verification-flows/in-person/">GOV.UK Wallet in-person verification</a>.</li>
+<li><strong>United States</strong>: <a href="https://www.dmv.ca.gov/portal/file/mdl-pilot-program-2026-pdf/">California mDL pilot report 2026</a>; <a href="https://support.apple.com/guide/security-pdf/secb569bf393/web">Apple Platform Security</a>.</li>
+</ul>
+
+</div></section></main>
+</div>
+<footer class="site-footer"><div class="site-footer__inner">
+<p><span data-language="ja">青木 海（Kai Aoki）</span><span data-language="en" lang="en">Kai Aoki</span></p>
+<p><span data-language="ja">本稿は著者個人の見解であり、所属組織を代表しない</span><span data-language="en" lang="en">Views expressed are the author's own and do not represent any affiliated organization</span></p>
+<p><a href="https://github.com/apc-public/apc-draft">GitHub</a></p>
+</div></footer>
+<div class="visually-hidden" role="status" aria-live="polite" id="language-status"></div>
+</body></html>

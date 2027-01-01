@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apc-public.github.io/apc-draft/sitemap.xml

@@ -1,0 +1,58 @@
+@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+:root { --ink: #1a1a1a; --muted: #555; --rule: #bbb; --accent: #1f4e79; }
+html { font-size: 10pt; }
+body { margin: 0; color: var(--ink); background: #fff;
+  font-family: "Noto Serif JP", "Noto Serif CJK JP", serif; line-height: 1.64; }
+main.paper { max-width: 172mm; margin: 0 auto; padding: 12mm 0; }
+@media print { main.paper { padding: 0; max-width: none; } }
+h1 { font-size: 17pt; line-height: 1.4; margin: 0 0 4pt; text-align: center; font-weight: 700; }
+h1 + p.subtitle { text-align: center; font-size: 11pt; margin: 0 0 6pt; color: var(--muted); }
+p.author { text-align: center; margin: 0 0 2pt; }
+p.meta { text-align: center; font-size: 8.5pt; color: var(--muted); margin: 0 0 10pt; }
+h2 { font-family: "Noto Sans CJK JP", sans-serif; font-size: 12pt; margin: 14pt 0 4pt; color: var(--accent);
+  border-bottom: 0.6pt solid var(--rule); padding-bottom: 1pt; break-after: avoid; }
+h3 { font-family: "Noto Sans CJK JP", sans-serif; font-size: 10.5pt; margin: 10pt 0 2pt; break-after: avoid; }
+p { margin: 0 0 5pt; text-align: justify; text-indent: 1em; }
+li p, td p, blockquote p, .abstract p, .keyclaim p { text-indent: 0; }
+.abstract { border: 0.6pt solid var(--rule); padding: 6pt 10pt; margin: 6pt 0 10pt; font-size: 9.3pt; background: #fafafa; }
+.abstract p { margin: 0 0 3pt; }
+.keyclaim { border-left: 3pt solid var(--accent); padding: 4pt 10pt; margin: 8pt 0; background: #f3f7fb; font-weight: 600; }
+blockquote { margin: 6pt 0; padding: 2pt 10pt; border-left: 2pt solid var(--rule); color: #333; }
+ul, ol { margin: 2pt 0 6pt; padding-left: 1.6em; }
+li { margin: 1pt 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8.4pt; line-height: 1.45; margin: 6pt 0 8pt; break-inside: avoid; }
+th, td { border-top: 0.5pt solid var(--rule); border-bottom: 0.5pt solid var(--rule); padding: 2.5pt 4pt; vertical-align: top; text-align: left; }
+th { font-family: "Noto Sans CJK JP", sans-serif; font-weight: 700; background: #f2f2f2; }
+caption, .caption { font-size: 8.5pt; color: var(--muted); text-align: left; margin: 2pt 0 2pt; caption-side: top; }
+code { font-family: "Noto Sans Mono CJK JP", monospace; font-size: 0.9em; }
+pre { font-size: 8pt; background: #f6f6f6; padding: 6pt; overflow-x: auto; }
+figure { margin: 8pt 0; break-inside: avoid; text-align: center; }
+figure svg, figure img { max-width: 64%; }
+figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 2pt; }
+a { color: var(--accent); text-decoration: none; }
+hr { border: 0; border-top: 0.6pt solid var(--rule); margin: 10pt 0; }
+.footnotes { font-size: 8.3pt; line-height: 1.5; }
+.footnotes p { text-indent: 0; }
+section.refs ol, .refs li { font-size: 7.8pt; line-height: 1.42; }
+.refs p { text-indent: 0; }
+sup { line-height: 0; }
+
+table.k td:first-child, table.k th:first-child { white-space: nowrap; }
+section.refs ol { columns: 2; column-gap: 6mm; font-size: 7.5pt; line-height: 1.34; padding-left: 2.1em; }
+section.refs li { break-inside: avoid; margin: 0 0 1.5pt; }
+table { break-inside: auto; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+/* 付録 B の問と答え（付録だけが使う） */
+p.q { text-indent: 0; margin: 1.5pt 0 0; font-weight: 700; break-after: avoid; }
+p.a { text-indent: 0; margin: 0 0 1pt 1.2em; }
+table.idx { font-size: 7.9pt; line-height: 1.32; }
+table.gl { font-size: 7.9pt; line-height: 1.38; }
+table.idx td, table.idx th { padding: 1.2pt 4pt; }
+section.refs ol.one { columns: 1; }
+p.a, p.q { orphans: 1; widows: 1; }
+table.keep { break-inside: avoid; }
+p.keepnext { break-after: avoid; } h2 { break-after: avoid; }
+/* English edition */
+html[lang=en] body { font-family: "Noto Serif", "Liberation Serif", "Noto Serif JP", serif; line-height: 1.5; hyphens: auto; text-align: justify; }
+html[lang=en] h1, html[lang=en] h2, html[lang=en] h3, html[lang=en] th { font-family: "Noto Sans", "DejaVu Sans", sans-serif; }
